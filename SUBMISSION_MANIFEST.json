@@ -1,0 +1,1260 @@
+{
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 538,
+      "sha256": "459395d07410a3c301b2fc09d93d2c54a0a73a410f6e302f6b45b80bf8ededcf"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/__init__.py",
+      "bytes": 76,
+      "sha256": "047db0988bb368125f17c908abc55c9cd3761e38dcfc7392aae9a48bc880c796"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/benchmark.py",
+      "bytes": 8462,
+      "sha256": "5be695d7946790bc1e3b81ca6a139510437913c306a1c3d643101a588d2513f2"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/config.py",
+      "bytes": 989,
+      "sha256": "543578b7811c6e62522d9903094831df7a2e53298d5c69e53f207a80a9cffb80"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/data.py",
+      "bytes": 12330,
+      "sha256": "132cf153307b8edb2810cfa7f99532e46885b7facb53d675650ab28c3f0c97d8"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/emulator.py",
+      "bytes": 847,
+      "sha256": "ef85636be4520da62bc99efcd1348b7a14918ad91d10b484834add62f561a8a9"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/hydraulics.py",
+      "bytes": 7938,
+      "sha256": "a424024697f006643b91c5fb162197d52d4e5502a8705ad1abb55addd5701934"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/independent.py",
+      "bytes": 3522,
+      "sha256": "a8a6e08566d0757ff198d264de8103a660032d5ca0fa3a23eef09b9f37c0dfa7"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/planning.py",
+      "bytes": 9836,
+      "sha256": "315a543551189eab06600792c1e8d2e7504cf6a4d6b06ad60c6077330f5c2c48"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/planning_api.py",
+      "bytes": 5821,
+      "sha256": "83977dc568dcb5fe46ddd758d3e52c4334ca51085a6e4f16c253b16186730b66"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/rederive.py",
+      "bytes": 4415,
+      "sha256": "0dc5a6a57b6fb8556bf1bac03c6f2e2c904fc4d2834abfaef9eb123819eb82fa"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/reference.py",
+      "bytes": 2216,
+      "sha256": "a68c3ffaa3f5de8a612a2fcdb172b0e44ccf9d3fef57ea65b7ce6a819dde2ccc"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/research_api.py",
+      "bytes": 8266,
+      "sha256": "c02d9645287cfbf2a4b7205f9399ecbe1c6cbcd12d89c74056e4eefb96e97959"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/scenarios.py",
+      "bytes": 3354,
+      "sha256": "5f8909afd5cf2b8a9cf4fc68f3a69621405a9765f498cf6c800ef11786dcf154"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/server.py",
+      "bytes": 15287,
+      "sha256": "8bd6a5ee007030f8d01ba122f7cf9a11708fe09bb4e393a3c15cdcbded8775f7"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/floodapp/vectors.py",
+      "bytes": 1588,
+      "sha256": "92b512a0707d486f524abf4a9a312d46b07143f7e17dc3f4f65d338cfd65a229"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Bengaluru_drain_density_km_per_sqkm.svg",
+      "bytes": 272790,
+      "sha256": "24abf120260a437a86c856454e2b8ead4fc8f96cc5ee56286ef60ef9658a2561"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Bengaluru_low_elevation_pixel_pct.svg",
+      "bytes": 272863,
+      "sha256": "5b2bdc499d9a26c219c79c124781d63f9e8b81fa1e4823a9d756eb097f428ca1"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Bengaluru_mean_elevation_m.svg",
+      "bytes": 273220,
+      "sha256": "06271c33e5c078d49ed372496cc54abb1fa325d6428b60215156bf7c7b9f549c"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Bengaluru_screening_index.svg",
+      "bytes": 270365,
+      "sha256": "66d2cc1abb0fef445d772c07dd81656502dc2a2495d88f18876fcfd27dc1e524"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Chennai_drain_density_km_per_sqkm.svg",
+      "bytes": 181391,
+      "sha256": "4247e215ef8ad1facb90066c8b631a15eb197d917ba2cf8ba76ffde7c838f773"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Chennai_low_elevation_pixel_pct.svg",
+      "bytes": 181407,
+      "sha256": "0d3f125fc3fd0b50f40e7a174c85ca448ff981682972f9fc4ab4265fd9d0f7b9"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Chennai_mean_elevation_m.svg",
+      "bytes": 181406,
+      "sha256": "ab7ae4c7c41594ad90ac6f5cec04ab6bb311bb977d940bf9e30b01517874ddf7"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Chennai_screening_index.svg",
+      "bytes": 179287,
+      "sha256": "a06a2aa3d6d4c32bc463374d9203d16ef4008edb27bb3c7c076a2c40c9774b08"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Delhi_drain_density_km_per_sqkm.svg",
+      "bytes": 277222,
+      "sha256": "d0b089343f4fa8776112e48662286c0381ddb198cafb0358fffafb31b7125140"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Delhi_low_elevation_pixel_pct.svg",
+      "bytes": 277328,
+      "sha256": "2bb8fe7b1916f15d382268186dbcfaf0b37943f33d200592c14c80432ad576bf"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Delhi_mean_elevation_m.svg",
+      "bytes": 277746,
+      "sha256": "133078a7a9fd8ac49c87ab1e1068e4864a9f47f6e3b2c964740fc1bb4a4547ae"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Delhi_screening_index.svg",
+      "bytes": 274329,
+      "sha256": "6a1066e831c2cae78baf00d8e2e2b37a4446fe2b3bbd1203141151d367f0d69d"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Hyderabad_drain_density_km_per_sqkm.svg",
+      "bytes": 104727,
+      "sha256": "1857f37deb7b0707b5a4f7d51c9e1cbeb5df8fd456c2c4e1a10708979624eb0e"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Hyderabad_low_elevation_pixel_pct.svg",
+      "bytes": 104817,
+      "sha256": "8d007b767db08ce75b0ac179f7f9a4ab95bbe791f17a1879518335dd14b28ba8"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Hyderabad_mean_elevation_m.svg",
+      "bytes": 104961,
+      "sha256": "f0cc1574e8047e8791695af80e7084a8aa3bf5d85a0fb7075c42a4b8234656ad"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Hyderabad_screening_index.svg",
+      "bytes": 103284,
+      "sha256": "22c2864a54ac518f6ae1fc47777f6937656f1417ddff0bfa56a6779997619f05"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Mumbai_drain_density_km_per_sqkm.svg",
+      "bytes": 55632,
+      "sha256": "6d3f2e2e086a086505b40fa71cb39963fc328b7f5679337c88ca1afab241ed32"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Mumbai_low_elevation_pixel_pct.svg",
+      "bytes": 55652,
+      "sha256": "138469a5dbe9b61bd2565995bb7d3924709cb83e250d3b0f26b9c00362b69e34"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Mumbai_mean_elevation_m.svg",
+      "bytes": 55590,
+      "sha256": "c05ca51921890921342a5966e65941c72b77567b84dece3493d9d7a38bb95089"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/maps/Mumbai_screening_index.svg",
+      "bytes": 55398,
+      "sha256": "68951f726dd1d458c8377a4fa9b164bd963dc72aefc3162efc0320fcde8ff80e"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/planning.ps1",
+      "bytes": 516,
+      "sha256": "f73f08aa510a412e6d823771d1c490a87447fd34d43ba57589dc961e700cce06"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/README.md",
+      "bytes": 596,
+      "sha256": "ee52685cb33400f29eb6f3ba2be42f2bd32dd6b609221b3b6e27126cee0fa2a5"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/README_ORIGINAL.md",
+      "bytes": 12849,
+      "sha256": "8e1d604578180e75686d904d0b817b90a79c0bd732be7925858ba34252aa9e2f"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/application_preview.jpg",
+      "bytes": 190691,
+      "sha256": "edfab61b5be3fe5a43b07e397b51f2289bdd0a2239ad6d060e796c742b113426"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/bengaluru_validation.json",
+      "bytes": 2261,
+      "sha256": "0b0ce76c347dbbfa1e00a3e57a3519c3d5a7a5709fb6270d0b90d36f752ac65c"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/data_audit.json",
+      "bytes": 3410,
+      "sha256": "d1ec2a96308184c42a69f0fa63d88d16060e891f9033c4d0efda2712ad38b2f4"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/dynamicworld_acquisition_audit.json",
+      "bytes": 26870,
+      "sha256": "dc041cdec26a53deb6e107e12294ec5d46ee5f87ca8aa6703ca31b6ab66d4a21"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/event_discovery.json",
+      "bytes": 1098,
+      "sha256": "74ebfd86a3dd2bd8fcdae5b636a6054b8766f55e2c34827e81081fc2ce85f837"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/gfd_catalog_Bengaluru.json",
+      "bytes": 7322,
+      "sha256": "608e60b66592fd3ed8fdc6d1c512aa30c119c566c9ce4d7d96cebe17da7d84a9"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/gfd_catalog_Chennai.json",
+      "bytes": 7322,
+      "sha256": "608e60b66592fd3ed8fdc6d1c512aa30c119c566c9ce4d7d96cebe17da7d84a9"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/gfd_catalog_Delhi.json",
+      "bytes": 18660,
+      "sha256": "9a59ca8db44e9816fd24a73c788ae2f93febc3ffdad6d376ab4ac72f99157d50"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/gfd_catalog_Hyderabad.json",
+      "bytes": 10016,
+      "sha256": "6062a6d15d84e18eb8301e8da1cd62cec4ed09ecea9fca1a6b9c0baad2d314cd"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/gfd_catalog_Mumbai.json",
+      "bytes": 5425,
+      "sha256": "f667f877f48d601636ff9fd9f64e3c45ccec1918ab61afdc90779591e092596c"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/gfd_event_catalog.json",
+      "bytes": 112341,
+      "sha256": "d567a952a74d08c4febc96bc123332ca566f036757773583762f386bd447ae38"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/global_flood_database_probe.json",
+      "bytes": 4629,
+      "sha256": "87ea47f229827e12d1244cfb726190859f3b4d421fba3c8d96397b6e413e0bb9"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/ML_REFERENCE_REPORT.md",
+      "bytes": 9610,
+      "sha256": "f86f17edb7b381f6395659ab1116a184d6f57d4f1b42ae477f2cf06b96d14396"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/ml_results_preview.jpg",
+      "bytes": 82708,
+      "sha256": "aa152d3360488e2a14096dc69f1014fb9593202edb539e54e9821e83f199f15e"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/ML_VALIDATION_CHECKS.md",
+      "bytes": 1837,
+      "sha256": "f1d79aac7e2ebe0e0cee43d2898de23bad870fc1bb6bd9aa6b3980553d73b798"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/PROJECT_STATUS.md",
+      "bytes": 7835,
+      "sha256": "8fd84b9fe58be35c5c985521742217e22b992fdb284556f5b130914a5e37cf0c"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/reference_event_plan.json",
+      "bytes": 10918,
+      "sha256": "8a246d067a8321610c2967135b58c583f60b346c9773fda313d9bbb908b2164d"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/reference_label_audit.json",
+      "bytes": 180582,
+      "sha256": "859f8117b15757833f81a20382091cf3698b52a82a8af7fad660ecb4294bc5a2"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/reference_model_evaluation.json",
+      "bytes": 7043,
+      "sha256": "f8c0bbc46ae5ce40d375fe897741f4ed0b20335cb4de2fccfcf2a16a08c72615"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/reference_provenance_manifest.json",
+      "bytes": 49585,
+      "sha256": "424f9da55a59527ce66266dc4bd62524f09620a0eb38770df2cb9aed16b427b4"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/reference_source_review.json",
+      "bytes": 1947,
+      "sha256": "e6aff5392b0a65129697cb9afed80c5c358f7a51768745514b83fcb7006e0865"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/source_manifest.json",
+      "bytes": 17519,
+      "sha256": "ce3ee5b851bc3463cc76cd4c3ed72a42408034ec78705eea6c931fec9e550ca7"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/reports/test-results.xml",
+      "bytes": 1363,
+      "sha256": "8ad1c4c7f84f305c56bfc7e416ddb66351c85ecd2c02c6ca0c64c0db47af9843"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/requirements-lock.txt",
+      "bytes": 1284,
+      "sha256": "915bc4a701efbaf3dbc5bf40cc59905ca1f49c3bc8e68fb29c5f1d96c9a96beb"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/requirements.txt",
+      "bytes": 251,
+      "sha256": "ce4407f231fd675c084be097f4c719b683ea911359f3ed8ccfa370d0846b4f7d"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/research.ps1",
+      "bytes": 1259,
+      "sha256": "4c8880dbc79b7518102aaee0b563b6cab3f9f470ff62dc4f69aa658f7d9eacc3"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/research_20261126/collect_published_chennai_evidence.py",
+      "bytes": 4096,
+      "sha256": "a8a29a1b90a03d21617d4b995967a5dfe325af0af7bedf32447cf0a3f6f63023"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/run.ps1",
+      "bytes": 83,
+      "sha256": "e3411f1367411a3b0adf4598041af8f029ac215ae6215ff75f3971d0ceb4fb2c"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/audit_physical_validation.py",
+      "bytes": 2603,
+      "sha256": "eef74b1397074589d5155a9737c8e21c03c0c6bc72520ff53805bc74b031a440"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/build_data.py",
+      "bytes": 138,
+      "sha256": "e081393642f79bc5954e7e7baa0aa82c38bbefefc9d3e8d1d6b8be8af3f23614"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/build_icrcicn_paper.py",
+      "bytes": 23523,
+      "sha256": "8286c0b60f2c45d3811de079609fba1c4e26be3c7b6cae71c281b9b080c564c7"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/build_project_dossier.py",
+      "bytes": 70827,
+      "sha256": "4cc10819c6e7b0b90c4a26fb605992203a04f0c9151f93d27c5c979fbdc9c9bd"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/collect_context_features.py",
+      "bytes": 4442,
+      "sha256": "3e8e9a1b23f8ad98597a9f25f0da261cdbfd83d6141447a8c055cf93109bf943"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/collect_gfd_reference.py",
+      "bytes": 17507,
+      "sha256": "42c73f37f714273c4472df70e4a97c2ba03214661866dfdf8fb7d48a1f2f2f5b"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/collect_reference_labels.py",
+      "bytes": 11974,
+      "sha256": "8dfe0466dc6c5ce7e8ea920a5d3cc011696261e569df0aba2b5e16e8899754f1"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/discover_events.py",
+      "bytes": 4797,
+      "sha256": "a6fb452463e3ed30f3751d56d4f7b7f38cc7db8de60f81d087b5207d5025cb14"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/evaluate_planning.py",
+      "bytes": 4997,
+      "sha256": "cb5c58d5d0b9b89d69d6235212138e9f7bacf47c4d8098e58e343fc6228de14e"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/export_maps.py",
+      "bytes": 3577,
+      "sha256": "ed850a85d9a972349ba427e58e4088a6d447a3b74ea1e69d237fcb255eaac49e"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/reconcile_reference_labels.py",
+      "bytes": 807,
+      "sha256": "9e87af52369721a96e40b43d4b1f84600c60522e11dbe36f7244a3a2d74a6fcf"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/report_planning.py",
+      "bytes": 9133,
+      "sha256": "a88e67c2855c9b4e0e66f8dcab44c11cf3a4fb4f5236c01741ae416ef1832d6a"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/report_reference_model.py",
+      "bytes": 10944,
+      "sha256": "78f0c2213fb573b8aa4077dafcc2526652b6547a680f5aecd4b5afbb17fcf934"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/run_benchmark.py",
+      "bytes": 11994,
+      "sha256": "e3ef0af94c81872832418517c0add68808a4a77253ac87268d3bd16652840b2d"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/run_engineering_pilot.py",
+      "bytes": 6473,
+      "sha256": "65721eacacfa4d1f716692bf06292105182b2bcb69deda60393d442007aeea7a"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/run_planning_catalog.py",
+      "bytes": 3325,
+      "sha256": "8ea8d4e191fb5418dde7be6f218b4a2974874ae9a456ac6d916c725af3eefb99"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/summarise_benchmark.py",
+      "bytes": 14131,
+      "sha256": "2cfd0c1e73dbcdd001766277b5cc276b93b162adfacb2251f10ddadaa056a856"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/swmm_worker.py",
+      "bytes": 1904,
+      "sha256": "d7b3c89429846342b7a55f739f73b596837448534b585cadc4a0ebf55276135e"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/train_model.py",
+      "bytes": 14050,
+      "sha256": "e466039acbd9e55c88ef8a25b3f30304b619f1526bd53e2f30240fb74295f7d2"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/train_simulation_emulator.py",
+      "bytes": 5545,
+      "sha256": "252941ee5fc4747a3f3c6ac8f69fdd9212c9c9cba252458ea28250398a43f00a"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/validate_event.py",
+      "bytes": 10439,
+      "sha256": "a1171c5202ed1795fce7ec66dcbf8c5527cd59ef4c349587d650f772ee018190"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/scripts/write_report.py",
+      "bytes": 7976,
+      "sha256": "3f4ef5d4ec8a205dce265132830ce48b32f1e3924e287750e8d10777cb8d635b"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/setup.ps1",
+      "bytes": 102,
+      "sha256": "3e4df4272cba70988f06ecb4cca3a8a3ce0a646ee485cc9daeb2210d77946d69"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/tests/test_pipeline.py",
+      "bytes": 10673,
+      "sha256": "d31a94dde83ed60891509ae1a0124b7775f599a7e53c2befc028e19aa43b23c6"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/tests/test_planning.py",
+      "bytes": 3909,
+      "sha256": "246f0842e514957f1eb6b5d3b84e79848485b02547ea55fb2cdd8971f63b6b34"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/tests/test_reference_ml.py",
+      "bytes": 5187,
+      "sha256": "52d06a47ff25b61d99af3a60da1f93ae689049d01eb2247d586193522c395b71"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/tests/test_research_workflow.py",
+      "bytes": 4939,
+      "sha256": "a4a0ec4eb885614f1f30800b98de336277e5dea250d6be8a2667460b08fdd00e"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/app.js",
+      "bytes": 40653,
+      "sha256": "87e2b1e39889f9ee06abc05755af6f93f7f7b2a9a496a4022337e76cc83c1244"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/index.html",
+      "bytes": 2617,
+      "sha256": "9768dc88f4b2742a09acd30c35b4aacf13f21db98439980533839ffb56384800"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/ml.js",
+      "bytes": 19940,
+      "sha256": "944bd3cd0905fbe9ee4fb46e87084ff25f46cd128a04f7a80bd9034c54cd5f3f"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/planning.js",
+      "bytes": 16988,
+      "sha256": "7fa52116ae7ff3cab226b0e2cae0914a8cfe6df017f3eb81bcdc6af575000b00"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/research.js",
+      "bytes": 20400,
+      "sha256": "cc569682e5728d2de672877b52c72c6c8d0eb384bf0b1acdb8a83c604be8529b"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/style.css",
+      "bytes": 15407,
+      "sha256": "b96bcad85f41524aca692414a6d132937669639197031dadfa1aa56a219f70cd"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/vendor/images/layers-2x.png",
+      "bytes": 1259,
+      "sha256": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/vendor/images/layers.png",
+      "bytes": 696,
+      "sha256": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/vendor/LEAFLET-LICENSE.txt",
+      "bytes": 1395,
+      "sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/vendor/leaflet.css",
+      "bytes": 14806,
+      "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+    },
+    {
+      "path": "code/Flood_Validation_Pipeline/web/vendor/leaflet.js",
+      "bytes": 147552,
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+    },
+    {
+      "path": "code/original_scripts/analyze_bengaluru_flood_may2022.py",
+      "bytes": 6795,
+      "sha256": "e37aab15069465c8d7526aea329eaabeb2cece21b46b1d94dac64907ddac2ece"
+    },
+    {
+      "path": "code/original_scripts/check_bengaluru.py",
+      "bytes": 743,
+      "sha256": "72fd2b379d370f47220648073de9a85f58dc26279e93dfa18efa6f0b7d106c25"
+    },
+    {
+      "path": "code/original_scripts/check_chennai_kml.py",
+      "bytes": 1352,
+      "sha256": "e3d86185091186e72088f711b33dbdf65ea3d9cfd1f178523e9b118c1eff636c"
+    },
+    {
+      "path": "code/original_scripts/check_elevation_data.py",
+      "bytes": 1534,
+      "sha256": "300bafae3bd817bbeb1c99a00f962de7139954b1549a851c6c10c9e72d7eea3d"
+    },
+    {
+      "path": "code/original_scripts/chennai_kml_to_geojson.py",
+      "bytes": 1878,
+      "sha256": "bc7b34037fdc836dbb52306f794885e4db995bfe0e42b3348934dd174a4b480d"
+    },
+    {
+      "path": "code/original_scripts/collect_historical_floods.py",
+      "bytes": 5893,
+      "sha256": "5b84f7010a5a0084c8d07f13bb1add5a8328056a07f9f0a05bd089e9e9063a57"
+    },
+    {
+      "path": "code/original_scripts/collect_weather.py",
+      "bytes": 3232,
+      "sha256": "96fc7e1b53c1edb9b7c1971b8395f7b2ea5aeb099c65fd78da604b60d5ffc820"
+    },
+    {
+      "path": "code/original_scripts/convert_bengaluru_wards_fixed.py",
+      "bytes": 2082,
+      "sha256": "926d87524bd030850bd7636e8221dd7d2926d4243a465565aebd43ac315cac86"
+    },
+    {
+      "path": "code/original_scripts/detect_bengaluru_flood_may2022.py",
+      "bytes": 6828,
+      "sha256": "d24eaf3a728f90c2cdb2ddab641605da3a4bd8823a4e6e45a036af87d44ad5e3"
+    },
+    {
+      "path": "code/original_scripts/download_elevation.py",
+      "bytes": 2594,
+      "sha256": "5a9391123f375015f6b81c11209355365149be27fdb9b836193c7316fba079fa"
+    },
+    {
+      "path": "code/original_scripts/find_best_satellite_flood_events.py",
+      "bytes": 7505,
+      "sha256": "bddc8ce44c3a8180b2c7823305aada350397be7f42dcc4551b4af5ba7353940f"
+    },
+    {
+      "path": "code/original_scripts/fix_hyderabad_kml.py",
+      "bytes": 1790,
+      "sha256": "0c2e1ea476d2fb7920b76faa5b0738fc3db40d4fce3d168f5d1e208035c8199d"
+    },
+    {
+      "path": "code/original_scripts/generate_chennai_maps.py",
+      "bytes": 4823,
+      "sha256": "7a2c230ef0cec06f86db33238b05c11ebcdc210efb39533742e91ffcba92ef7c"
+    },
+    {
+      "path": "code/original_scripts/generate_elevation_maps.py",
+      "bytes": 11138,
+      "sha256": "2ce7ef48cf8c9c8ac09496551a6569e5cce325a31d8ddb0e0c90edd614f8f42e"
+    },
+    {
+      "path": "code/original_scripts/generate_flood_maps.py",
+      "bytes": 6786,
+      "sha256": "857e4613b17daaec0b4c91d074501fef7f01143985a2571a74996ec30f2a679b"
+    },
+    {
+      "path": "code/original_scripts/identify_flood_event_candidates.py",
+      "bytes": 6273,
+      "sha256": "2e063f52f17b6c4557e46fdc41f6cbe977d8d2770429ad89c004146a9ca745e8"
+    },
+    {
+      "path": "code/original_scripts/inspect_satellite_images.py",
+      "bytes": 1568,
+      "sha256": "4e367481bbcde956c0161e5e976cd123c29e309d62177308a070b6535cf0287b"
+    },
+    {
+      "path": "code/original_scripts/README.md",
+      "bytes": 561,
+      "sha256": "7342e41508e470204952d4c720381903fcd80573bbfeea37aed13abbb0e74265"
+    },
+    {
+      "path": "code/original_scripts/repair_chennai_kml.py",
+      "bytes": 1955,
+      "sha256": "efbbbde6b5a19a3742f6cb685d9e5b9c4674c0755294ee59ef5c29761fef88e3"
+    },
+    {
+      "path": "code/original_scripts/repair_chennai_kml_v2.py",
+      "bytes": 3360,
+      "sha256": "3342a4bf5eda6231d07394f33754804163549c0f0624aed8eeb501ca1e16d154"
+    },
+    {
+      "path": "code/original_scripts/requirements-optional.txt",
+      "bytes": 144,
+      "sha256": "391fef74686d2015ab1da5b2ac8c77558466a7d32beb721cfc67e1339a04dfcf"
+    },
+    {
+      "path": "code/original_scripts/style_hyderabad_kml.py",
+      "bytes": 2718,
+      "sha256": "f8069bbfbf6e89af49da18218610b86f613a95177ff638a9b1b229190ed66d4a"
+    },
+    {
+      "path": "code/original_scripts/test_earth_engine.py",
+      "bytes": 1305,
+      "sha256": "6236eeb96451988f98d13e9938e32b7fa4c37b55f649f9f2e310fa8847c145a6"
+    },
+    {
+      "path": "code/original_scripts/validate_all_elevation.py",
+      "bytes": 1102,
+      "sha256": "82a91d6714a137b2bb1614fbbaae3469eac5c87387fba31f1468c31f665027cc"
+    },
+    {
+      "path": "code/original_scripts/weather_data/extract_drains.py",
+      "bytes": 2108,
+      "sha256": "810d1d74d4763c8952a8a377cfddeb3f6a2bd14f307a85276ad041f8151d73b8"
+    },
+    {
+      "path": "code/report_assets/README.md",
+      "bytes": 645,
+      "sha256": "2508e1c1c6f4394fc26ec794729df67ecbb7d3fc20fd8ad76ebe5f28da9b44fa"
+    },
+    {
+      "path": "code/report_assets/reproduce_family_chart.py",
+      "bytes": 1286,
+      "sha256": "7601452ddb2dc27c883da14a8699add3e7f149dc3a9a79ceed51d1951c4b3070"
+    },
+    {
+      "path": "code/report_assets/reproduce_maps.py",
+      "bytes": 3266,
+      "sha256": "3cadc78d95007e41fe732faba0198825daa42c6c8b7878dbcbadf44c1ba622e2"
+    },
+    {
+      "path": "code/report_assets/requirements.txt",
+      "bytes": 44,
+      "sha256": "8de68d90cebf61e4f6b95fef3b849547ec6fffd9f129e9bdd34eac55271e4737"
+    },
+    {
+      "path": "data/ATTRIBUTION.md",
+      "bytes": 2248,
+      "sha256": "12418b3cdb45cdc4d165f662f8bb641b19b68c3be1bef3c62f59fb98d87e10ca"
+    },
+    {
+      "path": "data/DATASET_LINKS.md",
+      "bytes": 2596,
+      "sha256": "e627c03907aa7c73bc8ff454d9b00e21f79e53de48447efd1027a72aaec4f565"
+    },
+    {
+      "path": "data/original_input_manifest.json",
+      "bytes": 19290,
+      "sha256": "ba0b625b0d504722fbfc2127fcb520b94490cdc7985723d68085dbb3ee8514d4"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 2847,
+      "sha256": "8ce4833ab5a150ecdf218be6bb23037a80fa292f9fde46230aa696b99648bea6"
+    },
+    {
+      "path": "data/restore_artifacts.py",
+      "bytes": 2126,
+      "sha256": "20bc001a5418423b338f3ac02332594a121e3600b3426f5cd67a350b10728157"
+    },
+    {
+      "path": "data/runtime_archives/data.zip",
+      "bytes": 598942,
+      "sha256": "212e96e7946f886b15f68a5869d9c6cdc9207c42a22cbfc3e484f855518be5ae"
+    },
+    {
+      "path": "data/runtime_archives/manifest.json",
+      "bytes": 505005,
+      "sha256": "0876d665eabf108e460c97d69f5765a59731c3fca8a0c976561f2da96a8b79ef"
+    },
+    {
+      "path": "data/runtime_archives/models.zip",
+      "bytes": 23590406,
+      "sha256": "e643a5cb4e87bd704a2b00d37ebeb76721bd8402a716c67cb1563f647112beb8"
+    },
+    {
+      "path": "data/runtime_archives/outputs.zip",
+      "bytes": 5319691,
+      "sha256": "9fdb598c3206f67b590d5f4854c82b8d2291603fadd786eae4c46c14e760c23c"
+    },
+    {
+      "path": "data/runtime_archives/planning_20261129.zip",
+      "bytes": 18315790,
+      "sha256": "31f375a02da126664d36df65be270ec7c0969fde3240d478ae899a8985faa9a8"
+    },
+    {
+      "path": "data/runtime_archives/research_20261126.zip",
+      "bytes": 2343332,
+      "sha256": "b7967114882259624238026c249eee842ec83bfd26ffe59a6932ea21559073a1"
+    },
+    {
+      "path": "data/sample_satellite_reference_labels.csv",
+      "bytes": 12156,
+      "sha256": "25b6a2b63f43837919ef2f7aed63d52b572c1cae64ef2d313975436887920f0e"
+    },
+    {
+      "path": "data/sample_simulation_labels.csv",
+      "bytes": 11216,
+      "sha256": "99a8c06f658999319c9fe5cd7aafce281ea72c43bd8abdeadcde54c1f276f08e"
+    },
+    {
+      "path": "data/sample_ward_features.csv",
+      "bytes": 3250,
+      "sha256": "826533f7d91eddbc15c0c5275989277fff6b36870e3f33a8c08c4adeed7a21d0"
+    },
+    {
+      "path": "data/source_inputs/analyze_bengaluru_flood_may2022.py",
+      "bytes": 6795,
+      "sha256": "e37aab15069465c8d7526aea329eaabeb2cece21b46b1d94dac64907ddac2ece"
+    },
+    {
+      "path": "data/source_inputs/check_bengaluru.py",
+      "bytes": 743,
+      "sha256": "72fd2b379d370f47220648073de9a85f58dc26279e93dfa18efa6f0b7d106c25"
+    },
+    {
+      "path": "data/source_inputs/check_chennai_kml.py",
+      "bytes": 1352,
+      "sha256": "e3d86185091186e72088f711b33dbdf65ea3d9cfd1f178523e9b118c1eff636c"
+    },
+    {
+      "path": "data/source_inputs/check_elevation_data.py",
+      "bytes": 1534,
+      "sha256": "300bafae3bd817bbeb1c99a00f962de7139954b1549a851c6c10c9e72d7eea3d"
+    },
+    {
+      "path": "data/source_inputs/chennai_kml_to_geojson.py",
+      "bytes": 1878,
+      "sha256": "bc7b34037fdc836dbb52306f794885e4db995bfe0e42b3348934dd174a4b480d"
+    },
+    {
+      "path": "data/source_inputs/collect_historical_floods.py",
+      "bytes": 5893,
+      "sha256": "5b84f7010a5a0084c8d07f13bb1add5a8328056a07f9f0a05bd089e9e9063a57"
+    },
+    {
+      "path": "data/source_inputs/collect_weather.py",
+      "bytes": 3232,
+      "sha256": "96fc7e1b53c1edb9b7c1971b8395f7b2ea5aeb099c65fd78da604b60d5ffc820"
+    },
+    {
+      "path": "data/source_inputs/convert_bengaluru_wards_fixed.py",
+      "bytes": 2082,
+      "sha256": "926d87524bd030850bd7636e8221dd7d2926d4243a465565aebd43ac315cac86"
+    },
+    {
+      "path": "data/source_inputs/detect_bengaluru_flood_may2022.py",
+      "bytes": 6828,
+      "sha256": "d24eaf3a728f90c2cdb2ddab641605da3a4bd8823a4e6e45a036af87d44ad5e3"
+    },
+    {
+      "path": "data/source_inputs/download_elevation.py",
+      "bytes": 2594,
+      "sha256": "5a9391123f375015f6b81c11209355365149be27fdb9b836193c7316fba079fa"
+    },
+    {
+      "path": "data/source_inputs/Elevation_Analysis_Outputs/Bengaluru/Bengaluru_ward_elevation_statistics.csv",
+      "bytes": 28926,
+      "sha256": "ac76da3bd10f6a7abb4af19d492c36550954ca01813ca53638b9002df7722737"
+    },
+    {
+      "path": "data/source_inputs/Elevation_Analysis_Outputs/Chennai/Chennai_ward_elevation_statistics.csv",
+      "bytes": 24028,
+      "sha256": "9459b5ab081450c22ac8a286fde5967e4760d611e2fae2c1e658974be30a13b1"
+    },
+    {
+      "path": "data/source_inputs/Elevation_Analysis_Outputs/Delhi/Delhi_ward_elevation_statistics.csv",
+      "bytes": 34861,
+      "sha256": "82797491a13b196af9e78da4a6968ce4ab86a72d9e56d3ee2f38476bfd35ef3d"
+    },
+    {
+      "path": "data/source_inputs/Elevation_Analysis_Outputs/Hyderabad/Hyderabad_ward_elevation_statistics.csv",
+      "bytes": 17674,
+      "sha256": "e8534b8cd665c7a10fe18586ba238d938c58c72c6618f6bf65f87637aa52c1d0"
+    },
+    {
+      "path": "data/source_inputs/Elevation_Analysis_Outputs/Mumbai/Mumbai_ward_elevation_statistics.csv",
+      "bytes": 2974,
+      "sha256": "40a6e81a700f4c4d88922a1b2a4a251cf5f0ecd3056cf7bbe3fe671d1f0455a4"
+    },
+    {
+      "path": "data/source_inputs/find_best_satellite_flood_events.py",
+      "bytes": 7505,
+      "sha256": "bddc8ce44c3a8180b2c7823305aada350397be7f42dcc4551b4af5ba7353940f"
+    },
+    {
+      "path": "data/source_inputs/fix_hyderabad_kml.py",
+      "bytes": 1790,
+      "sha256": "0c2e1ea476d2fb7920b76faa5b0738fc3db40d4fce3d168f5d1e208035c8199d"
+    },
+    {
+      "path": "data/source_inputs/Flood_Map_Outputs/Bengaluru_drainage_screening.csv",
+      "bytes": 23788,
+      "sha256": "44433a5d06e5b67d4797a89089272e5d69a419c71a9dc80b437c2dd5308a4541"
+    },
+    {
+      "path": "data/source_inputs/Flood_Map_Outputs/Chennai_drainage_screening.csv",
+      "bytes": 27694,
+      "sha256": "64fb30aebfa271c47327563b9820c3100a2e770bc53b33263aa7dbd0d52a36d0"
+    },
+    {
+      "path": "data/source_inputs/Flood_Map_Outputs/Delhi_drainage_screening.csv",
+      "bytes": 18113,
+      "sha256": "7bf5658ec1f3a173e36b979a2d459b7e6128c9515b35692df70242fbb539fb4b"
+    },
+    {
+      "path": "data/source_inputs/Flood_Map_Outputs/Hyderabad_drainage_screening.csv",
+      "bytes": 13137,
+      "sha256": "91e12d45ac5e737aeb1d1fe8e2bb338281c07a3dfbd1b16f6625f221fc65f315"
+    },
+    {
+      "path": "data/source_inputs/Flood_Map_Outputs/Mumbai_drainage_screening.csv",
+      "bytes": 2034,
+      "sha256": "8d7ded0aa33d9f65215419ca9bda07e687e7c93ed17850819629f544e651aa26"
+    },
+    {
+      "path": "data/source_inputs/generate_chennai_maps.py",
+      "bytes": 4823,
+      "sha256": "7a2c230ef0cec06f86db33238b05c11ebcdc210efb39533742e91ffcba92ef7c"
+    },
+    {
+      "path": "data/source_inputs/generate_elevation_maps.py",
+      "bytes": 11138,
+      "sha256": "2ce7ef48cf8c9c8ac09496551a6569e5cce325a31d8ddb0e0c90edd614f8f42e"
+    },
+    {
+      "path": "data/source_inputs/generate_flood_maps.py",
+      "bytes": 6786,
+      "sha256": "857e4613b17daaec0b4c91d074501fef7f01143985a2571a74996ec30f2a679b"
+    },
+    {
+      "path": "data/source_inputs/Historical_Flood_Data/bengaluru_best_flood_candidates_2020_2025.csv",
+      "bytes": 3994,
+      "sha256": "2728a897d45b33fa206c187267f4008b16ae8b03ab3738655111bf252b7321db"
+    },
+    {
+      "path": "data/source_inputs/Historical_Flood_Data/bengaluru_flood_event_candidates_2023.csv",
+      "bytes": 785,
+      "sha256": "cba3536360b24c8c64cd48d19f0ddcc16ae6e7415b27c39b29fc1b34c6a55761"
+    },
+    {
+      "path": "data/source_inputs/Historical_Flood_Data/bengaluru_sentinel1_2020_2025.csv",
+      "bytes": 17801,
+      "sha256": "9e0e3d228d83865e5fa789e6dcc78dc6485d771e0034af2344a5726e4e671de9"
+    },
+    {
+      "path": "data/source_inputs/Historical_Flood_Data/bengaluru_sentinel1_2023.csv",
+      "bytes": 941,
+      "sha256": "dacb677c9e5900fbab0451864aaa9061bbbf93e4185a4aa0aebdbdc33a0fd70d"
+    },
+    {
+      "path": "data/source_inputs/Historical_Flood_Data/copernicus_flood_candidates.csv",
+      "bytes": 100,
+      "sha256": "1afd4a9408396136bc6feb12f832e409f44f0b1604e28a317216676e251592dd"
+    },
+    {
+      "path": "data/source_inputs/identify_flood_event_candidates.py",
+      "bytes": 6273,
+      "sha256": "2e063f52f17b6c4557e46fdc41f6cbe977d8d2770429ad89c004146a9ca745e8"
+    },
+    {
+      "path": "data/source_inputs/inspect_satellite_images.py",
+      "bytes": 1568,
+      "sha256": "4e367481bbcde956c0161e5e976cd123c29e309d62177308a070b6535cf0287b"
+    },
+    {
+      "path": "data/source_inputs/repair_chennai_kml.py",
+      "bytes": 1955,
+      "sha256": "efbbbde6b5a19a3742f6cb685d9e5b9c4674c0755294ee59ef5c29761fef88e3"
+    },
+    {
+      "path": "data/source_inputs/repair_chennai_kml_v2.py",
+      "bytes": 3360,
+      "sha256": "3342a4bf5eda6231d07394f33754804163549c0f0624aed8eeb501ca1e16d154"
+    },
+    {
+      "path": "data/source_inputs/style_hyderabad_kml.py",
+      "bytes": 2718,
+      "sha256": "f8069bbfbf6e89af49da18218610b86f613a95177ff638a9b1b229190ed66d4a"
+    },
+    {
+      "path": "data/source_inputs/test_earth_engine.py",
+      "bytes": 1305,
+      "sha256": "6236eeb96451988f98d13e9938e32b7fa4c37b55f649f9f2e310fa8847c145a6"
+    },
+    {
+      "path": "data/source_inputs/validate_all_elevation.py",
+      "bytes": 1102,
+      "sha256": "82a91d6714a137b2bb1614fbbaae3469eac5c87387fba31f1468c31f665027cc"
+    },
+    {
+      "path": "data/source_inputs/weather_data/Bengaluru_weather.csv",
+      "bytes": 417329,
+      "sha256": "3d2724e6ed4d2888cb046661e8f23c7997a1dc946e016ee0d08c474c55b398e6"
+    },
+    {
+      "path": "data/source_inputs/weather_data/Chennai_weather.csv",
+      "bytes": 255170,
+      "sha256": "693dc961cd66b0021c3df83cd12ffeda90b71df459854d4e3fc35b83e08ca80c"
+    },
+    {
+      "path": "data/source_inputs/weather_data/Delhi_weather.csv",
+      "bytes": 265644,
+      "sha256": "dac27991db3afec62ba138568579092eb523727f0606f9024e8468873b8a9745"
+    },
+    {
+      "path": "data/source_inputs/weather_data/extract_drains.py",
+      "bytes": 2108,
+      "sha256": "810d1d74d4763c8952a8a377cfddeb3f6a2bd14f307a85276ad041f8151d73b8"
+    },
+    {
+      "path": "data/source_inputs/weather_data/Hyderabad_weather.csv",
+      "bytes": 275901,
+      "sha256": "91db69155b138332fcae28684959ee9be4969e0bd15080d53a826ee32054b0ab"
+    },
+    {
+      "path": "data/source_inputs/weather_data/Mumbai_weather.csv",
+      "bytes": 603691,
+      "sha256": "05b3e257b71d388378ec2c82f9ba71c128b346db8df62f743b93a225d9229393"
+    },
+    {
+      "path": "paper/ICRCICN_2027_Urban_Flood_Paper.docx",
+      "bytes": 1181958,
+      "sha256": "5d5011860a92056944cb40739681f268f45b480438b6f06b608b14126b3f70fb"
+    },
+    {
+      "path": "paper/ICRCICN_2027_Urban_Flood_Paper.pdf",
+      "bytes": 329132,
+      "sha256": "fac1e650a70e94e89e1e3e86cc81ef99a7143208f9dc9900d2f31d5186c315a7"
+    },
+    {
+      "path": "PROJECT_INFO.docx",
+      "bytes": 39381,
+      "sha256": "376216ff7c11e5a35a0d96937eaf9733077f460aa4d5c936d658c13a65d43fae"
+    },
+    {
+      "path": "PROJECT_INFO.pdf",
+      "bytes": 186787,
+      "sha256": "b961fa92b4cae9d38b7ea129e567c37970a2ac60b211642bb8701984ca336aa8"
+    },
+    {
+      "path": "pytest.ini",
+      "bytes": 105,
+      "sha256": "55fb5ce19a9733dac8f39e14e727a1b16f62ccc1ff5e3ccce7d2a8fdee7f34cb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9828,
+      "sha256": "05e19e878cc47a6e2ffa373f3a9d635f8db4c710bea8168b88a40b971e96aa1f"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "bytes": 1284,
+      "sha256": "915bc4a701efbaf3dbc5bf40cc59905ca1f49c3bc8e68fb29c5f1d96c9a96beb"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 251,
+      "sha256": "ce4407f231fd675c084be097f4c719b683ea911359f3ed8ccfa370d0846b4f7d"
+    },
+    {
+      "path": "results/classification/benchmark_evaluation.json",
+      "bytes": 113540,
+      "sha256": "60f6915f8f3e213cc7d9b31746e4dc660a15498911bdbb7348883bd2af8fe9d7"
+    },
+    {
+      "path": "results/classification/benchmark_protocol.json",
+      "bytes": 16091,
+      "sha256": "ce8c1a5192f0874b65fef0374da2702bca243a3e78f890b8b0f541f45b07dc90"
+    },
+    {
+      "path": "results/classification/initial_random_forest_evaluation.json",
+      "bytes": 7043,
+      "sha256": "f8c0bbc46ae5ce40d375fe897741f4ed0b20335cb4de2fccfcf2a16a08c72615"
+    },
+    {
+      "path": "results/classification/RESEARCH_UPDATE.md",
+      "bytes": 6432,
+      "sha256": "1849f2c5ac3db71c8287347e8493ce1766e4e76d80eb5704d2865dbfd9047b23"
+    },
+    {
+      "path": "results/data_quality/data_audit.json",
+      "bytes": 3410,
+      "sha256": "d1ec2a96308184c42a69f0fa63d88d16060e891f9033c4d0efda2712ad38b2f4"
+    },
+    {
+      "path": "results/independent_validation/crowd_point_predictions.csv",
+      "bytes": 20585,
+      "sha256": "de1ba61f8da04505159bf891864fad7eedfdda914db1a04dc93031e82705d96c"
+    },
+    {
+      "path": "results/independent_validation/field_point_predictions.csv",
+      "bytes": 4369,
+      "sha256": "665f63bde7d40ef8732c556f424ddc7e2e20f53400d3b0006f812f93ccd3a1f9"
+    },
+    {
+      "path": "results/independent_validation/provenance.json",
+      "bytes": 5158,
+      "sha256": "b7cac562261e43e5fa344779ec32f4c93d1d061aafdaa41bd4eb969504d752c2"
+    },
+    {
+      "path": "results/maps/Bengaluru_drain_density_km_per_sqkm.svg",
+      "bytes": 272790,
+      "sha256": "24abf120260a437a86c856454e2b8ead4fc8f96cc5ee56286ef60ef9658a2561"
+    },
+    {
+      "path": "results/maps/Bengaluru_low_elevation_pixel_pct.svg",
+      "bytes": 272863,
+      "sha256": "5b2bdc499d9a26c219c79c124781d63f9e8b81fa1e4823a9d756eb097f428ca1"
+    },
+    {
+      "path": "results/maps/Bengaluru_mean_elevation_m.svg",
+      "bytes": 273220,
+      "sha256": "06271c33e5c078d49ed372496cc54abb1fa325d6428b60215156bf7c7b9f549c"
+    },
+    {
+      "path": "results/maps/Bengaluru_screening_index.svg",
+      "bytes": 270365,
+      "sha256": "66d2cc1abb0fef445d772c07dd81656502dc2a2495d88f18876fcfd27dc1e524"
+    },
+    {
+      "path": "results/maps/Chennai_drain_density_km_per_sqkm.svg",
+      "bytes": 181391,
+      "sha256": "4247e215ef8ad1facb90066c8b631a15eb197d917ba2cf8ba76ffde7c838f773"
+    },
+    {
+      "path": "results/maps/Chennai_low_elevation_pixel_pct.svg",
+      "bytes": 181407,
+      "sha256": "0d3f125fc3fd0b50f40e7a174c85ca448ff981682972f9fc4ab4265fd9d0f7b9"
+    },
+    {
+      "path": "results/maps/Chennai_mean_elevation_m.svg",
+      "bytes": 181406,
+      "sha256": "ab7ae4c7c41594ad90ac6f5cec04ab6bb311bb977d940bf9e30b01517874ddf7"
+    },
+    {
+      "path": "results/maps/Chennai_screening_index.svg",
+      "bytes": 179287,
+      "sha256": "a06a2aa3d6d4c32bc463374d9203d16ef4008edb27bb3c7c076a2c40c9774b08"
+    },
+    {
+      "path": "results/maps/Delhi_drain_density_km_per_sqkm.svg",
+      "bytes": 277222,
+      "sha256": "d0b089343f4fa8776112e48662286c0381ddb198cafb0358fffafb31b7125140"
+    },
+    {
+      "path": "results/maps/Delhi_low_elevation_pixel_pct.svg",
+      "bytes": 277328,
+      "sha256": "2bb8fe7b1916f15d382268186dbcfaf0b37943f33d200592c14c80432ad576bf"
+    },
+    {
+      "path": "results/maps/Delhi_mean_elevation_m.svg",
+      "bytes": 277746,
+      "sha256": "133078a7a9fd8ac49c87ab1e1068e4864a9f47f6e3b2c964740fc1bb4a4547ae"
+    },
+    {
+      "path": "results/maps/Delhi_screening_index.svg",
+      "bytes": 274329,
+      "sha256": "6a1066e831c2cae78baf00d8e2e2b37a4446fe2b3bbd1203141151d367f0d69d"
+    },
+    {
+      "path": "results/maps/family.png",
+      "bytes": 55742,
+      "sha256": "274d63ad3a9420cbfca5cd0846e73e74e8762d6838f76cb3e9b697c4dd416a12"
+    },
+    {
+      "path": "results/maps/Hyderabad_drain_density_km_per_sqkm.svg",
+      "bytes": 104727,
+      "sha256": "1857f37deb7b0707b5a4f7d51c9e1cbeb5df8fd456c2c4e1a10708979624eb0e"
+    },
+    {
+      "path": "results/maps/Hyderabad_low_elevation_pixel_pct.svg",
+      "bytes": 104817,
+      "sha256": "8d007b767db08ce75b0ac179f7f9a4ab95bbe791f17a1879518335dd14b28ba8"
+    },
+    {
+      "path": "results/maps/Hyderabad_mean_elevation_m.svg",
+      "bytes": 104961,
+      "sha256": "f0cc1574e8047e8791695af80e7084a8aa3bf5d85a0fb7075c42a4b8234656ad"
+    },
+    {
+      "path": "results/maps/Hyderabad_screening_index.svg",
+      "bytes": 103284,
+      "sha256": "22c2864a54ac518f6ae1fc47777f6937656f1417ddff0bfa56a6779997619f05"
+    },
+    {
+      "path": "results/maps/Mumbai_drain_density_km_per_sqkm.svg",
+      "bytes": 55632,
+      "sha256": "6d3f2e2e086a086505b40fa71cb39963fc328b7f5679337c88ca1afab241ed32"
+    },
+    {
+      "path": "results/maps/Mumbai_low_elevation_pixel_pct.svg",
+      "bytes": 55652,
+      "sha256": "138469a5dbe9b61bd2565995bb7d3924709cb83e250d3b0f26b9c00362b69e34"
+    },
+    {
+      "path": "results/maps/Mumbai_mean_elevation_m.svg",
+      "bytes": 55590,
+      "sha256": "c05ca51921890921342a5966e65941c72b77567b84dece3493d9d7a38bb95089"
+    },
+    {
+      "path": "results/maps/Mumbai_screening_index.svg",
+      "bytes": 55398,
+      "sha256": "68951f726dd1d458c8377a4fa9b164bd963dc72aefc3162efc0320fcde8ff80e"
+    },
+    {
+      "path": "results/maps/prediction_maps.png",
+      "bytes": 809965,
+      "sha256": "067d7f9913df0feb3e36f4b61fa07b4350a7393ece9680681b6e19f937bbd11f"
+    },
+    {
+      "path": "results/maps/screening_maps.png",
+      "bytes": 317634,
+      "sha256": "4760ec75c3d46e11ba83dbbf3cde233a53b1d1c879f8ad45401539a5e33755a2"
+    },
+    {
+      "path": "results/provenance/original_source_manifest.json",
+      "bytes": 17519,
+      "sha256": "ce3ee5b851bc3463cc76cd4c3ed72a42408034ec78705eea6c931fec9e550ca7"
+    },
+    {
+      "path": "results/README.md",
+      "bytes": 2477,
+      "sha256": "440b7bda4b32da66b14d8d3f58840f0031aa88ff6c041d0fd511263dd4fc9539"
+    },
+    {
+      "path": "results/screenshots/hydraulic_planning.jpg",
+      "bytes": 138030,
+      "sha256": "1144dbede8902073d448d540ee4c940a10cb02f6a6fd58749727cabf6c79fc81"
+    },
+    {
+      "path": "results/screenshots/model_comparison.jpg",
+      "bytes": 84773,
+      "sha256": "e58aaa1bfd3289eebbb5e64d096626f7e4454786f7a59d4974819a71e1470c06"
+    },
+    {
+      "path": "results/simulation/emulator_evaluation.json",
+      "bytes": 5170,
+      "sha256": "68a5fa63821ac5d017937593329b34f78d9aa8d345897855a82ec958d8b87f0d"
+    },
+    {
+      "path": "results/simulation/pilot_stress_sweep.csv",
+      "bytes": 3085,
+      "sha256": "ced9bccde0269bb362b92ea821a02e3413d4c0745df9c0992f99c638a2d42307"
+    },
+    {
+      "path": "results/simulation/planning_evaluation.json",
+      "bytes": 1402383,
+      "sha256": "b960598d3f4ed7b67d20e2125db9722443af4aa08681e1aa22ce865ad427b3e7"
+    },
+    {
+      "path": "results/simulation/PLANNING_REPORT.md",
+      "bytes": 7138,
+      "sha256": "b735049e1a47991e3c7d2038098862730c8a2a257633402b83772bc73ffe1b4f"
+    },
+    {
+      "path": "results/verification/original_20261129_tests.xml",
+      "bytes": 3566,
+      "sha256": "8e80aa5ad64f50b6c314b9db3338874644fd434ca471eecd6bdbd445bc67abf9"
+    },
+    {
+      "path": "results/verification/package_audit.json",
+      "bytes": 383,
+      "sha256": "120a5da5e3ce25175912ac812c3e8bf0a678fc790fb57df4471b5d720bd51858"
+    },
+    {
+      "path": "results/verification/PACKAGING_NOTES.md",
+      "bytes": 1697,
+      "sha256": "38c0699a2f85168a13b34ace9e80e6c2dcfd19c30846e9432862a8f5e8a9cf66"
+    },
+    {
+      "path": "results/verification/submission_demo_tests.xml",
+      "bytes": 3981,
+      "sha256": "413dae1fbaa4659f154145a4ad372be366d11936d100775527a30c6ec4542b8f"
+    },
+    {
+      "path": "results/verification/submission_full_source_tests.xml",
+      "bytes": 4435,
+      "sha256": "bc60391f177e8062a4c2b2ff1da3818851ac258dca88fb719b2bd4ab9173fc9e"
+    },
+    {
+      "path": "results/verification/submission_smoke_checks.json",
+      "bytes": 1887,
+      "sha256": "29de104708bedbdc1c057f5d2b58bb4f33c1d02fd6e77e38dd926c50de14e173"
+    },
+    {
+      "path": "results/verification/SUBMISSION_VERIFICATION.json",
+      "bytes": 948,
+      "sha256": "06e341e9dc836b3e7e4f376fcc31f65fe3e64885b1b47d0b7aebf9444baed373"
+    },
+    {
+      "path": "run.ps1",
+      "bytes": 652,
+      "sha256": "60f44d49ab999a8a9c0324694aeb557a42752378f9ba7142774d0c831a06fe08"
+    },
+    {
+      "path": "setup.ps1",
+      "bytes": 1069,
+      "sha256": "1c805260638bf39fc113aaf6644b487b1d98eafa3f07954602e3f6cd527515f8"
+    },
+    {
+      "path": "slides/Urban_Flood_Observatory_ML_Presentation.pdf",
+      "bytes": 489316,
+      "sha256": "580148c7150eebb164996e6044903d6d969b783b670971ebf034b18eb90f5194"
+    },
+    {
+      "path": "slides/Urban_Flood_Observatory_ML_Presentation.pptx",
+      "bytes": 1322620,
+      "sha256": "ae46561a39299867da65c280dffd481ad7c825ca4b86b046c24bc375cbd7aadc"
+    },
+    {
+      "path": "UPLOAD_CHECKLIST.md",
+      "bytes": 1518,
+      "sha256": "c747f3c157816a927cfa17a261fd2552c06b6947e6276aa800418b6e1532940d"
+    }
+  ],
+  "note": "SHA-256 inventory of the upload folder. Original experiment protocols remain unchanged."
+}
