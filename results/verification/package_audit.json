@@ -1,0 +1,12 @@
+{
+  "files": 246,
+  "total_bytes": 68063728,
+  "largest_file": {
+    "path": "data\\runtime_archives\\models.zip",
+    "bytes": 23590406
+  },
+  "all_files_under_25MiB": true,
+  "text_files_and_archive_members_scanned": 1116,
+  "high_confidence_secret_findings": [],
+  "scan_scope": "Heuristic private-key, GCP-key, GitHub-token and credential-JSON scan; not exhaustive."
+}

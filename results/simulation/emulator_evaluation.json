@@ -1,0 +1,147 @@
+{
+  "status": "trained_simulation_emulator",
+  "protocol": {
+    "version": "swmm-emulator-v1",
+    "frozen_at": "2026-11-29T16:24:22.259122+00:00",
+    "target": "log1p(SWMM generated overflow_m3), not observed flood labels",
+    "label_status": "simulation_derived_not_observed",
+    "selection": "Smallest mean excluded-design-scenario absolute log error; tie by name",
+    "features": [
+      "area_ha",
+      "impervious_pct",
+      "slope_pct",
+      "pipe_length_m",
+      "pipe_diameter_m",
+      "storage_volume_m3",
+      "rain_mm",
+      "duration_hr",
+      "ksat_mm_hr",
+      "roughness",
+      "rain_volume_m3",
+      "impervious_rain_volume_m3",
+      "nominal_conveyance_volume_m3"
+    ],
+    "design_groups": [
+      "mild",
+      "nominal",
+      "stress"
+    ],
+    "heldout_groups": [
+      "heldout_extreme",
+      "heldout_short"
+    ],
+    "candidates": {
+      "Dummy median": "DummyRegressor(strategy='median')",
+      "Ridge regression": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=10.0))])",
+      "Random Forest regression": "RandomForestRegressor(max_depth=16, min_samples_leaf=2, n_estimators=180,\n                      n_jobs=2, random_state=42)",
+      "Histogram Gradient Boosting regression": "HistGradientBoostingRegressor(early_stopping=False, l2_regularization=1.0,\n                              learning_rate=0.07, max_iter=200,\n                              max_leaf_nodes=15, min_samples_leaf=15,\n                              random_state=42)"
+    },
+    "data_sha256": "b98e1820f4b5d22bc48b359582e14cd6083c5191f8dae9ba7cacdc3cad721db4",
+    "leakage_guard": "Entire storm scenarios held out. Secondary test intersects heldout storms and independently hashed ward holdout. Heldout scores never select the model.",
+    "uncertainty": "Only5declaredstormparametercombinations. No real-city validation or broad extrapolation guarantee."
+  },
+  "winner": "Random Forest regression",
+  "selection_ledger": [
+    {
+      "name": "Random Forest regression",
+      "mean_group_cv_log_error": 0.8818861240432079,
+      "fold_log_errors": [
+        1.8599948714971957,
+        0.3529236816185044,
+        0.4327398190139237
+      ]
+    },
+    {
+      "name": "Histogram Gradient Boosting regression",
+      "mean_group_cv_log_error": 0.982031415618767,
+      "fold_log_errors": [
+        1.939160318278425,
+        0.6012557257743011,
+        0.40567820280357486
+      ]
+    },
+    {
+      "name": "Dummy median",
+      "mean_group_cv_log_error": 1.877516548763395,
+      "fold_log_errors": [
+        3.2563056828585264,
+        0.800149301109233,
+        1.5760946623224252
+      ]
+    },
+    {
+      "name": "Ridge regression",
+      "mean_group_cv_log_error": 2.2218676700288342,
+      "fold_log_errors": [
+        1.7797767931185597,
+        1.405250042051331,
+        3.480576174916612
+      ]
+    }
+  ],
+  "heldout_results": [
+    {
+      "name": "Dummy median",
+      "heldout_metrics": {
+        "mae_m3": 230183.60595815754,
+        "rmse_m3": 602728.598369471,
+        "r2": -0.14136424365587108,
+        "mean_absolute_log_error": 0.994558187530576,
+        "observations": 7216,
+        "total_volume_bias_pct": -74.16281683600467
+      },
+      "prediction_seconds": 0.002918899990618229
+    },
+    {
+      "name": "Ridge regression",
+      "heldout_metrics": {
+        "mae_m3": 1466435.8765151834,
+        "rmse_m3": 7171977.934539029,
+        "r2": -160.6063998819618,
+        "mean_absolute_log_error": 1.7852916950745006,
+        "observations": 7216,
+        "total_volume_bias_pct": 406.10583189714464
+      },
+      "prediction_seconds": 0.003630800056271255
+    },
+    {
+      "name": "Random Forest regression",
+      "heldout_metrics": {
+        "mae_m3": 71694.13787868674,
+        "rmse_m3": 190225.10712268035,
+        "r2": 0.8863115512263123,
+        "mean_absolute_log_error": 0.239965325128732,
+        "observations": 7216,
+        "total_volume_bias_pct": -5.090178222069846
+      },
+      "prediction_seconds": 0.05814139998983592
+    },
+    {
+      "name": "Histogram Gradient Boosting regression",
+      "heldout_metrics": {
+        "mae_m3": 32279.475603945346,
+        "rmse_m3": 127492.02764048416,
+        "r2": 0.9489322501300791,
+        "mean_absolute_log_error": 0.12524346039190123,
+        "observations": 7216,
+        "total_volume_bias_pct": -4.15720346697841
+      },
+      "prediction_seconds": 0.022186800022609532
+    }
+  ],
+  "joint_ward_storm_audit": {
+    "status": "evaluated",
+    "metrics": {
+      "mae_m3": 79574.55089635814,
+      "rmse_m3": 245713.99974582283,
+      "r2": 0.8874732251201365,
+      "mean_absolute_log_error": 0.22349477131948914,
+      "observations": 1984,
+      "total_volume_bias_pct": -4.501513500190098
+    },
+    "wards_disjoint": true,
+    "storm_groups_disjoint": true
+  },
+  "field_prediction_accuracy": "not_established",
+  "meaning": "Fidelity to SWMM under the declared assumptions. No observed flood labels are assumed, replaced or validated."
+}

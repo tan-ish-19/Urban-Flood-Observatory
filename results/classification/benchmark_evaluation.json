@@ -1,0 +1,3680 @@
+{
+  "status": "evaluated_research_benchmark",
+  "generated_at": "2026-11-26T08:28:57.083409+00:00",
+  "protocol": {
+    "version": "nested-event-benchmark-v1",
+    "frozen_at": "2026-11-26T08:27:22.921243+00:00",
+    "label_mode": "satellite_reference",
+    "selection": "Highest mean inner grouped-fold AP; ties lower pooled Brier then ID",
+    "outer_folds": 3,
+    "inner_folds": 3,
+    "split_method": "Deterministic GroupKFold, no split search",
+    "calibration": "Unweighted sigmoid on inner OOF scores; cross-fit sigmoid for training thresholds; outer events excluded from all fits",
+    "operating_policy": "Research review: maximise validation precision subject to validation recall >=0.5. No guaranteed test performance or alert-readiness claim.",
+    "candidates": [
+      {
+        "id": "base:logistic-C0.1-None",
+        "family": "Logistic Regression",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.1, max_iter=1500, random_state=42))])"
+      },
+      {
+        "id": "base:logistic-C1.0-None",
+        "family": "Logistic Regression",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(max_iter=1500, random_state=42))])"
+      },
+      {
+        "id": "base:logistic-C1.0-balanced",
+        "family": "Logistic Regression",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=1500,\n                                    random_state=42))])"
+      },
+      {
+        "id": "base:forest-regularised",
+        "family": "Random Forest",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=6, min_samples_leaf=20,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+      },
+      {
+        "id": "base:forest-moderate",
+        "family": "Random Forest",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=10, min_samples_leaf=10,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+      },
+      {
+        "id": "base:forest-legacy-balanced",
+        "family": "Random Forest",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(class_weight='balanced', max_depth=8,\n                                        min_samples_leaf=5, n_estimators=200,\n                                        n_jobs=2, random_state=42))])"
+      },
+      {
+        "id": "base:boosting-small",
+        "family": "Histogram Gradient Boosting",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+      },
+      {
+        "id": "base:boosting-medium",
+        "family": "Histogram Gradient Boosting",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=1.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=15,\n                                                min_samples_leaf=30,\n                                                random_state=42))])"
+      },
+      {
+        "id": "base:boosting-balanced",
+        "family": "Histogram Gradient Boosting",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(class_weight='balanced',\n                                                early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+      },
+      {
+        "id": "context:logistic-C0.1-None",
+        "family": "Logistic Regression",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.1, max_iter=1500, random_state=42))])"
+      },
+      {
+        "id": "context:logistic-C1.0-None",
+        "family": "Logistic Regression",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(max_iter=1500, random_state=42))])"
+      },
+      {
+        "id": "context:logistic-C1.0-balanced",
+        "family": "Logistic Regression",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=1500,\n                                    random_state=42))])"
+      },
+      {
+        "id": "context:forest-regularised",
+        "family": "Random Forest",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=6, min_samples_leaf=20,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+      },
+      {
+        "id": "context:forest-moderate",
+        "family": "Random Forest",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=10, min_samples_leaf=10,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+      },
+      {
+        "id": "context:forest-legacy-balanced",
+        "family": "Random Forest",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(class_weight='balanced', max_depth=8,\n                                        min_samples_leaf=5, n_estimators=200,\n                                        n_jobs=2, random_state=42))])"
+      },
+      {
+        "id": "context:boosting-small",
+        "family": "Histogram Gradient Boosting",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+      },
+      {
+        "id": "context:boosting-medium",
+        "family": "Histogram Gradient Boosting",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=1.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=15,\n                                                min_samples_leaf=30,\n                                                random_state=42))])"
+      },
+      {
+        "id": "context:boosting-balanced",
+        "family": "Histogram Gradient Boosting",
+        "features": [
+          "mean_elevation_m",
+          "low_elevation_pixel_pct",
+          "drain_density_km_per_sqkm",
+          "rainfall_1day_mm",
+          "rainfall_3day_mm",
+          "rainfall_7day_mm",
+          "mean_slope_deg",
+          "built_surface_fraction"
+        ],
+        "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(class_weight='balanced',\n                                                early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+      }
+    ],
+    "external_event_interval": [
+      "2015-12-01",
+      "2015-12-03"
+    ],
+    "guard_interval": [
+      "2015-11-24",
+      "2015-12-10"
+    ],
+    "protected_groups": [
+      "historical-episode-030"
+    ],
+    "excluded_rows": 422,
+    "development_rows": 12779,
+    "development_groups": [
+      "historical-episode-001",
+      "historical-episode-002",
+      "historical-episode-003",
+      "historical-episode-005",
+      "historical-episode-006",
+      "historical-episode-007",
+      "historical-episode-008",
+      "historical-episode-009",
+      "historical-episode-012",
+      "historical-episode-013",
+      "historical-episode-014",
+      "historical-episode-015",
+      "historical-episode-016",
+      "historical-episode-019",
+      "historical-episode-021",
+      "historical-episode-022",
+      "historical-episode-023",
+      "historical-episode-025",
+      "historical-episode-026",
+      "historical-episode-029",
+      "historical-episode-033"
+    ],
+    "historical_audit_rows": 5528,
+    "historical_audit_disclosure": "These event groups were evaluated in the previous project. Historical audit, not a fresh untouched test. Not used for selection.",
+    "external_audit_disclosure": "Published Chennai crowd points and field high-water marks are protected point audits. Their labels never enter fitting, selection, calibration or thresholds.",
+    "label_sha256": "5c17dcfc61faeaa8d5aa0010d9c9880e1a74baebca0d3fc0db202deef4b864b0",
+    "ward_features_sha256": "04154daf9ca45065bc8d8ebce76e4ea963a2ed95f8365e914a6ffa4a7b4a9f88",
+    "context_sha256": "033e1a2be0f2136a5049798149c43fba98d1d2e61c217d0f7b596aeb558b2c01",
+    "random_seed": 42,
+    "context_caveat": "GHSL retrospective built surface is not imperviousness or a contemporaneous forecast input. Static NASADEM/current drainage limit historical interpretation."
+  },
+  "winner": {
+    "id": "context:boosting-medium",
+    "family": "Histogram Gradient Boosting",
+    "features": [
+      "mean_elevation_m",
+      "low_elevation_pixel_pct",
+      "drain_density_km_per_sqkm",
+      "rainfall_1day_mm",
+      "rainfall_3day_mm",
+      "rainfall_7day_mm",
+      "mean_slope_deg",
+      "built_surface_fraction"
+    ],
+    "selection_mean_inner_ap": 0.16359202003349613,
+    "threshold": 0.03427396584362668,
+    "reason": "Highest mean grouped development-CV AP among predeclared candidates. No historical/independent audit outcomes used for selection.",
+    "estimator_parameters": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.05,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 150,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 30,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "development_leaderboard": [
+    {
+      "id": "context:boosting-medium",
+      "family": "Histogram Gradient Boosting",
+      "mean_group_fold_ap": 0.16359202003349613,
+      "fold_ap": [
+        0.14079234930864867,
+        0.28577567699968404,
+        0.06420803379215567
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.096800808099893,
+        "roc_auc": 0.8226580208847043,
+        "balanced_accuracy": 0.526834311361261,
+        "brier_score": 0.02392251368355427,
+        "precision": 0.17525773195876287,
+        "recall": 0.06007067137809187,
+        "confusion_matrix": [
+          [
+            12416,
+            80
+          ],
+          [
+            266,
+            17
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:boosting-balanced",
+      "family": "Histogram Gradient Boosting",
+      "mean_group_fold_ap": 0.15732472241045395,
+      "fold_ap": [
+        0.15376204502118052,
+        0.25629504530341213,
+        0.0619170769067692
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.08639313157200935,
+        "roc_auc": 0.8284324482067478,
+        "balanced_accuracy": 0.6157194330454296,
+        "brier_score": 0.05596180545706534,
+        "precision": 0.0932297447280799,
+        "recall": 0.2968197879858657,
+        "confusion_matrix": [
+          [
+            11679,
+            817
+          ],
+          [
+            199,
+            84
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:forest-legacy-balanced",
+      "family": "Random Forest",
+      "mean_group_fold_ap": 0.15594177531830616,
+      "fold_ap": [
+        0.13928065377623083,
+        0.2731034616705469,
+        0.055441210508140784
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.08692376237749909,
+        "roc_auc": 0.8208819048243848,
+        "balanced_accuracy": 0.5803677671554545,
+        "brier_score": 0.04656020627619875,
+        "precision": 0.11578947368421053,
+        "recall": 0.19434628975265017,
+        "confusion_matrix": [
+          [
+            12076,
+            420
+          ],
+          [
+            228,
+            55
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:forest-legacy-balanced",
+      "family": "Random Forest",
+      "mean_group_fold_ap": 0.12470290090200038,
+      "fold_ap": [
+        0.11173707275428486,
+        0.2108477686529785,
+        0.05152386129873783
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.06714187318725612,
+        "roc_auc": 0.7617236102125118,
+        "balanced_accuracy": 0.5626198970242916,
+        "brier_score": 0.04900922238930573,
+        "precision": 0.09635974304068523,
+        "recall": 0.15901060070671377,
+        "confusion_matrix": [
+          [
+            12074,
+            422
+          ],
+          [
+            238,
+            45
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:boosting-medium",
+      "family": "Histogram Gradient Boosting",
+      "mean_group_fold_ap": 0.12452155962225897,
+      "fold_ap": [
+        0.10008759979489233,
+        0.21268203891252085,
+        0.0607950401593637
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.07769287201294015,
+        "roc_auc": 0.7636650088452334,
+        "balanced_accuracy": 0.5214939452002733,
+        "brier_score": 0.024011040325388797,
+        "precision": 0.14736842105263157,
+        "recall": 0.04946996466431095,
+        "confusion_matrix": [
+          [
+            12415,
+            81
+          ],
+          [
+            269,
+            14
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:boosting-balanced",
+      "family": "Histogram Gradient Boosting",
+      "mean_group_fold_ap": 0.12133359818176066,
+      "fold_ap": [
+        0.08728282946240414,
+        0.22416729207165484,
+        0.05255067301122304
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.0654990112099772,
+        "roc_auc": 0.7571461737013796,
+        "balanced_accuracy": 0.5871156508598653,
+        "brier_score": 0.06646546520286117,
+        "precision": 0.0670391061452514,
+        "recall": 0.254416961130742,
+        "confusion_matrix": [
+          [
+            11494,
+            1002
+          ],
+          [
+            211,
+            72
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:forest-moderate",
+      "family": "Random Forest",
+      "mean_group_fold_ap": 0.11373007006710562,
+      "fold_ap": [
+        0.15730483756942767,
+        0.12176986985081283,
+        0.06211550278107638
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.07610518871850039,
+        "roc_auc": 0.8054125023187633,
+        "balanced_accuracy": 0.5074334741180782,
+        "brier_score": 0.022519554131890454,
+        "precision": 0.125,
+        "recall": 0.0176678445229682,
+        "confusion_matrix": [
+          [
+            12461,
+            35
+          ],
+          [
+            278,
+            5
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:logistic-C1.0-balanced",
+      "family": "Logistic Regression",
+      "mean_group_fold_ap": 0.10473315249382575,
+      "fold_ap": [
+        0.15531690329541437,
+        0.1273036343215989,
+        0.03157891986446396
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.04952339601471052,
+        "roc_auc": 0.6786301651864286,
+        "balanced_accuracy": 0.6330181134995001,
+        "brier_score": 0.17911738955785425,
+        "precision": 0.045311516677155446,
+        "recall": 0.508833922261484,
+        "confusion_matrix": [
+          [
+            9462,
+            3034
+          ],
+          [
+            139,
+            144
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:boosting-small",
+      "family": "Histogram Gradient Boosting",
+      "mean_group_fold_ap": 0.10241168877778334,
+      "fold_ap": [
+        0.11089536312117824,
+        0.1439395864546403,
+        0.05240011675753149
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.07102812212757892,
+        "roc_auc": 0.7781564305524764,
+        "balanced_accuracy": 0.5066732308402293,
+        "brier_score": 0.023301168968305242,
+        "precision": 0.0847457627118644,
+        "recall": 0.0176678445229682,
+        "confusion_matrix": [
+          [
+            12442,
+            54
+          ],
+          [
+            278,
+            5
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:logistic-C1.0-balanced",
+      "family": "Logistic Regression",
+      "mean_group_fold_ap": 0.08702723240433248,
+      "fold_ap": [
+        0.10945215326136433,
+        0.12365809586428866,
+        0.027971448087344503
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.0376914773791586,
+        "roc_auc": 0.6315703003759789,
+        "balanced_accuracy": 0.5424639064712722,
+        "brier_score": 0.20061407128960387,
+        "precision": 0.02809415337889142,
+        "recall": 0.392226148409894,
+        "confusion_matrix": [
+          [
+            8656,
+            3840
+          ],
+          [
+            172,
+            111
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:forest-regularised",
+      "family": "Random Forest",
+      "mean_group_fold_ap": 0.07986170503020566,
+      "fold_ap": [
+        0.11807086883802417,
+        0.0784239566050306,
+        0.04309028964756224
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.06369183387962518,
+        "roc_auc": 0.8000507865697235,
+        "balanced_accuracy": 0.504340046058555,
+        "brier_score": 0.02233172577659654,
+        "precision": 0.1111111111111111,
+        "recall": 0.01060070671378092,
+        "confusion_matrix": [
+          [
+            12472,
+            24
+          ],
+          [
+            280,
+            3
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:boosting-small",
+      "family": "Histogram Gradient Boosting",
+      "mean_group_fold_ap": 0.07881769354085966,
+      "fold_ap": [
+        0.07202750104780067,
+        0.12261865679030852,
+        0.04180692278446979
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.05463641866250525,
+        "roc_auc": 0.723662808847948,
+        "balanced_accuracy": 0.5067932692525212,
+        "brier_score": 0.02361837372613647,
+        "precision": 0.08928571428571429,
+        "recall": 0.0176678445229682,
+        "confusion_matrix": [
+          [
+            12445,
+            51
+          ],
+          [
+            278,
+            5
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:forest-moderate",
+      "family": "Random Forest",
+      "mean_group_fold_ap": 0.07239517863751209,
+      "fold_ap": [
+        0.10427603029599032,
+        0.056900772197642335,
+        0.05600873341890362
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.0573447679289732,
+        "roc_auc": 0.7524848941060431,
+        "balanced_accuracy": 0.5040199436257765,
+        "brier_score": 0.023079465475894602,
+        "precision": 0.08571428571428572,
+        "recall": 0.01060070671378092,
+        "confusion_matrix": [
+          [
+            12464,
+            32
+          ],
+          [
+            280,
+            3
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:logistic-C0.1-None",
+      "family": "Logistic Regression",
+      "mean_group_fold_ap": 0.07069672429858911,
+      "fold_ap": [
+        0.11565220624429982,
+        0.06605986271133406,
+        0.03037810394013346
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.04621076768764404,
+        "roc_auc": 0.6837303131348321,
+        "balanced_accuracy": 0.500892723834171,
+        "brier_score": 0.025703817704423045,
+        "precision": 0.029411764705882353,
+        "recall": 0.007067137809187279,
+        "confusion_matrix": [
+          [
+            12430,
+            66
+          ],
+          [
+            281,
+            2
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "context:logistic-C1.0-None",
+      "family": "Logistic Regression",
+      "mean_group_fold_ap": 0.06182344767922646,
+      "fold_ap": [
+        0.1060858940958858,
+        0.04855393584119565,
+        0.030830513100597964
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.040591052741429066,
+        "roc_auc": 0.6542387556951086,
+        "balanced_accuracy": 0.5057529363459912,
+        "brier_score": 0.027324541614514482,
+        "precision": 0.06097560975609756,
+        "recall": 0.0176678445229682,
+        "confusion_matrix": [
+          [
+            12419,
+            77
+          ],
+          [
+            278,
+            5
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:forest-regularised",
+      "family": "Random Forest",
+      "mean_group_fold_ap": 0.06089989758075843,
+      "fold_ap": [
+        0.07688552880690323,
+        0.0567731129481317,
+        0.04904105098724035
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.05594338115645099,
+        "roc_auc": 0.7607087271460435,
+        "balanced_accuracy": 0.5050602765323066,
+        "brier_score": 0.02238730190455021,
+        "precision": 0.3333333333333333,
+        "recall": 0.01060070671378092,
+        "confusion_matrix": [
+          [
+            12490,
+            6
+          ],
+          [
+            280,
+            3
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:logistic-C1.0-None",
+      "family": "Logistic Regression",
+      "mean_group_fold_ap": 0.05140025573787348,
+      "fold_ap": [
+        0.05925681989016885,
+        0.06725451181604883,
+        0.027689435507402767
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.03068969098485834,
+        "roc_auc": 0.5992637078494093,
+        "balanced_accuracy": 0.49739916773367476,
+        "brier_score": 0.02733233104809737,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            12431,
+            65
+          ],
+          [
+            283,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "base:logistic-C0.1-None",
+      "family": "Logistic Regression",
+      "mean_group_fold_ap": 0.046925734700961286,
+      "fold_ap": [
+        0.06530751823909509,
+        0.04827247681957243,
+        0.027197209044216342
+      ],
+      "pooled_metrics": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.03111890161495701,
+        "roc_auc": 0.6129413002266733,
+        "balanced_accuracy": 0.4974791933418694,
+        "brier_score": 0.02603634297150841,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            12433,
+            63
+          ],
+          [
+            283,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      }
+    }
+  ],
+  "outer_folds": [
+    {
+      "fold": 1,
+      "candidate": "context:logistic-C1.0-balanced",
+      "family": "Logistic Regression",
+      "train_groups": [
+        "historical-episode-001",
+        "historical-episode-003",
+        "historical-episode-005",
+        "historical-episode-006",
+        "historical-episode-007",
+        "historical-episode-008",
+        "historical-episode-009",
+        "historical-episode-012",
+        "historical-episode-015",
+        "historical-episode-019",
+        "historical-episode-025",
+        "historical-episode-029",
+        "historical-episode-033"
+      ],
+      "test_groups": [
+        "historical-episode-002",
+        "historical-episode-013",
+        "historical-episode-014",
+        "historical-episode-016",
+        "historical-episode-021",
+        "historical-episode-022",
+        "historical-episode-023",
+        "historical-episode-026"
+      ],
+      "metrics_at_half": {
+        "observations": 4201,
+        "positive": 107,
+        "negative": 4094,
+        "average_precision": 0.15531690329541437,
+        "roc_auc": 0.844541133822462,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.02456407551212441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            4094,
+            0
+          ],
+          [
+            107,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.08333333333333333,
+        "recall": 0.6542056074766355,
+        "confusion_matrix": [
+          [
+            3324,
+            770
+          ],
+          [
+            37,
+            70
+          ]
+        ],
+        "flagged": 840
+      },
+      "threshold_from_inner_training": 0.022662108906571783,
+      "inner_ledger": [
+        {
+          "id": "context:logistic-C1.0-balanced",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.1368470553410971,
+          "fold_ap": [
+            0.3319309844672279,
+            0.03859862855123291,
+            0.04001155300483047
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.05422338446183013,
+            "roc_auc": 0.6353607636709874,
+            "balanced_accuracy": 0.6216478489969921,
+            "brier_score": 0.20818118596261748,
+            "precision": 0.036736272235112145,
+            "recall": 0.5397727272727273,
+            "confusion_matrix": [
+              [
+                5911,
+                2491
+              ],
+              [
+                81,
+                95
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-medium",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.13266810993811667,
+          "fold_ap": [
+            0.10262109850520491,
+            0.022995239811497627,
+            0.2723879914976475
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.043391674150271065,
+            "roc_auc": 0.4745565855532232,
+            "balanced_accuracy": 0.5117051405509511,
+            "brier_score": 0.02341094502541546,
+            "precision": 0.10638297872340426,
+            "recall": 0.028409090909090908,
+            "confusion_matrix": [
+              [
+                8360,
+                42
+              ],
+              [
+                171,
+                5
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-legacy-balanced",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.1109627480718262,
+          "fold_ap": [
+            0.0887680646274285,
+            0.029103886143658175,
+            0.21501629344439188
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.04238684285338787,
+            "roc_auc": 0.5557280734024366,
+            "balanced_accuracy": 0.5474596145939279,
+            "brier_score": 0.04621082547778059,
+            "precision": 0.09292035398230089,
+            "recall": 0.11931818181818182,
+            "confusion_matrix": [
+              [
+                8197,
+                205
+              ],
+              [
+                155,
+                21
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:logistic-C0.1-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.1019300893505431,
+          "fold_ap": [
+            0.17368023651374603,
+            0.044788146613832645,
+            0.08732188492405059
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.05170009816545501,
+            "roc_auc": 0.6115616411676873,
+            "balanced_accuracy": 0.4963104022851702,
+            "brier_score": 0.024644889056209186,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8340,
+                62
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C1.0-balanced",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.10072725737783207,
+          "fold_ap": [
+            0.25884907612600583,
+            0.030998821381445163,
+            0.012333874626045228
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.02882247451603779,
+            "roc_auc": 0.583858550994352,
+            "balanced_accuracy": 0.5822423232563676,
+            "brier_score": 0.24992462076950303,
+            "precision": 0.03027175782593739,
+            "recall": 0.5,
+            "confusion_matrix": [
+              [
+                5583,
+                2819
+              ],
+              [
+                88,
+                88
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-medium",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.09808560369192937,
+          "fold_ap": [
+            0.06377075740813729,
+            0.022747144571476488,
+            0.20773890909617435
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.030237157883767723,
+            "roc_auc": 0.44295121832464135,
+            "balanced_accuracy": 0.5090427603817274,
+            "brier_score": 0.02340143683033897,
+            "precision": 0.09302325581395349,
+            "recall": 0.022727272727272728,
+            "confusion_matrix": [
+              [
+                8363,
+                39
+              ],
+              [
+                172,
+                4
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-small",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.09617377435549183,
+          "fold_ap": [
+            0.12969739916325163,
+            0.02743410564340726,
+            0.1313898182598166
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.049822544488284985,
+            "roc_auc": 0.5275303093419316,
+            "balanced_accuracy": 0.5005200331090001,
+            "brier_score": 0.02217785026185505,
+            "precision": 0.025,
+            "recall": 0.005681818181818182,
+            "confusion_matrix": [
+              [
+                8363,
+                39
+              ],
+              [
+                175,
+                1
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:logistic-C1.0-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.09478479484164877,
+          "fold_ap": [
+            0.16976747617433602,
+            0.04399768215413441,
+            0.07058922619647591
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.04971881345727232,
+            "roc_auc": 0.6150835298954794,
+            "balanced_accuracy": 0.4960723637229231,
+            "brier_score": 0.026935829359568432,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8336,
+                66
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C1.0-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.09092223677784979,
+          "fold_ap": [
+            0.20850104472630052,
+            0.036337308708677366,
+            0.02792835689857149
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.03315406805025574,
+            "roc_auc": 0.5781361580576053,
+            "balanced_accuracy": 0.4962508926446084,
+            "brier_score": 0.027718528011308977,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8339,
+                63
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C0.1-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.08416468181839688,
+          "fold_ap": [
+            0.19116030495195155,
+            0.03471447511425706,
+            0.026619265388982086
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.03278977732933634,
+            "roc_auc": 0.5515657797926901,
+            "balanced_accuracy": 0.4962508926446084,
+            "brier_score": 0.026378359445571365,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8339,
+                63
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-balanced",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.07595671750157924,
+          "fold_ap": [
+            0.07137571035262931,
+            0.03009745101386941,
+            0.126396991138239
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.037044053563302135,
+            "roc_auc": 0.5245592229122935,
+            "balanced_accuracy": 0.5390971576031681,
+            "brier_score": 0.0513486656519709,
+            "precision": 0.04956896551724138,
+            "recall": 0.13068181818181818,
+            "confusion_matrix": [
+              [
+                7961,
+                441
+              ],
+              [
+                153,
+                23
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-legacy-balanced",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.07397645518247879,
+          "fold_ap": [
+            0.055020703203904654,
+            0.02742181189686326,
+            0.13948685044666848
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.029958683059794867,
+            "roc_auc": 0.529859638397784,
+            "balanced_accuracy": 0.5275137413170025,
+            "brier_score": 0.04624396922758936,
+            "precision": 0.06363636363636363,
+            "recall": 0.07954545454545454,
+            "confusion_matrix": [
+              [
+                8196,
+                206
+              ],
+              [
+                162,
+                14
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-moderate",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.07376179851080508,
+          "fold_ap": [
+            0.06558985123502709,
+            0.024698898436283263,
+            0.1309966458611049
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.03690685205134117,
+            "roc_auc": 0.5309389268788816,
+            "balanced_accuracy": 0.4991073553915734,
+            "brier_score": 0.02217958578124119,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8387,
+                15
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-small",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.06925199386405523,
+          "fold_ap": [
+            0.0892299673514055,
+            0.022437573634691774,
+            0.0960884406060684
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.03845619549231818,
+            "roc_auc": 0.4710133950790938,
+            "balanced_accuracy": 0.49803618186146154,
+            "brier_score": 0.022504896947112555,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8369,
+                33
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-balanced",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.06454227455348018,
+          "fold_ap": [
+            0.06499356274805104,
+            0.023815775862377316,
+            0.10481748505001216
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.028744629524782718,
+            "roc_auc": 0.45641628887061514,
+            "balanced_accuracy": 0.5339820334985177,
+            "brier_score": 0.05162759426628911,
+            "precision": 0.05352112676056338,
+            "recall": 0.10795454545454546,
+            "confusion_matrix": [
+              [
+                8066,
+                336
+              ],
+              [
+                157,
+                19
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-regularised",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.06442625843047398,
+          "fold_ap": [
+            0.05923901874225473,
+            0.02659234540601376,
+            0.10744741114315344
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.034881081339669266,
+            "roc_auc": 0.5232537301724698,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.021552033511703667,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8402,
+                0
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-moderate",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.036700941271172835,
+          "fold_ap": [
+            0.03381828200530015,
+            0.02604660898165792,
+            0.05023793282656044
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.02469471648149542,
+            "roc_auc": 0.4837055165436801,
+            "balanced_accuracy": 0.49946441323494406,
+            "brier_score": 0.022732090176173485,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8393,
+                9
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-regularised",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.028883739699803762,
+          "fold_ap": [
+            0.03593578033507308,
+            0.026392345237997068,
+            0.02432309352634114
+          ],
+          "pooled_metrics": {
+            "observations": 8578,
+            "positive": 176,
+            "negative": 8402,
+            "average_precision": 0.02480309327555635,
+            "roc_auc": 0.515991863409145,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.02215349655391525,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8402,
+                0
+              ],
+              [
+                176,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "candidate": "context:boosting-medium",
+      "family": "Histogram Gradient Boosting",
+      "train_groups": [
+        "historical-episode-001",
+        "historical-episode-002",
+        "historical-episode-003",
+        "historical-episode-006",
+        "historical-episode-007",
+        "historical-episode-012",
+        "historical-episode-013",
+        "historical-episode-014",
+        "historical-episode-016",
+        "historical-episode-021",
+        "historical-episode-022",
+        "historical-episode-023",
+        "historical-episode-026",
+        "historical-episode-029",
+        "historical-episode-033"
+      ],
+      "test_groups": [
+        "historical-episode-005",
+        "historical-episode-008",
+        "historical-episode-009",
+        "historical-episode-015",
+        "historical-episode-019",
+        "historical-episode-025"
+      ],
+      "metrics_at_half": {
+        "observations": 4225,
+        "positive": 86,
+        "negative": 4139,
+        "average_precision": 0.28577567699968404,
+        "roc_auc": 0.90923124898161,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.0185402967717672,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            4139,
+            0
+          ],
+          [
+            86,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.13533834586466165,
+        "recall": 0.627906976744186,
+        "confusion_matrix": [
+          [
+            3794,
+            345
+          ],
+          [
+            32,
+            54
+          ]
+        ],
+        "flagged": 399
+      },
+      "threshold_from_inner_training": 0.025442379496784046,
+      "inner_ledger": [
+        {
+          "id": "context:boosting-medium",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.1298261495085098,
+          "fold_ap": [
+            0.06121585526631128,
+            0.11528400282806073,
+            0.21297859043115738
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.07665369043551969,
+            "roc_auc": 0.7762822619294198,
+            "balanced_accuracy": 0.5225686967793193,
+            "brier_score": 0.024930762515616142,
+            "precision": 0.17543859649122806,
+            "recall": 0.050761421319796954,
+            "confusion_matrix": [
+              [
+                8310,
+                47
+              ],
+              [
+                187,
+                10
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-balanced",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.12357199253502056,
+          "fold_ap": [
+            0.063508927527553,
+            0.11511224333597515,
+            0.19209480674153356
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.10295150382409364,
+            "roc_auc": 0.7690762295993085,
+            "balanced_accuracy": 0.5975521903580633,
+            "brier_score": 0.05837523598393156,
+            "precision": 0.08732876712328767,
+            "recall": 0.25888324873096447,
+            "confusion_matrix": [
+              [
+                7824,
+                533
+              ],
+              [
+                146,
+                51
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:logistic-C0.1-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.11572636544140254,
+          "fold_ap": [
+            0.11253768966600772,
+            0.03676913885498495,
+            0.19787226780321496
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.044448103702834564,
+            "roc_auc": 0.6924357160689024,
+            "balanced_accuracy": 0.4982050975230346,
+            "brier_score": 0.02486583580628553,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8327,
+                30
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-small",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.11176055457536421,
+          "fold_ap": [
+            0.033132444800702786,
+            0.08157104184314849,
+            0.22057817708224137
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.04662877754994557,
+            "roc_auc": 0.714717410675509,
+            "balanced_accuracy": 0.4999055474331072,
+            "brier_score": 0.02607663149320617,
+            "precision": 0.022222222222222223,
+            "recall": 0.005076142131979695,
+            "confusion_matrix": [
+              [
+                8313,
+                44
+              ],
+              [
+                196,
+                1
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-medium",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.11120913352212584,
+          "fold_ap": [
+            0.04463135383362485,
+            0.13236533607127124,
+            0.1566307106614814
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.06313631530358195,
+            "roc_auc": 0.756797395903249,
+            "balanced_accuracy": 0.505460330225611,
+            "brier_score": 0.024673319329498455,
+            "precision": 0.07692307692307693,
+            "recall": 0.015228426395939087,
+            "confusion_matrix": [
+              [
+                8321,
+                36
+              ],
+              [
+                194,
+                3
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-balanced",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.10718910858080781,
+          "fold_ap": [
+            0.04248258182659693,
+            0.11584652973323792,
+            0.1632382141825886
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.08753334536645979,
+            "roc_auc": 0.7325908126504483,
+            "balanced_accuracy": 0.5372337485399334,
+            "brier_score": 0.0739628578507565,
+            "precision": 0.03981264637002342,
+            "recall": 0.17258883248730963,
+            "confusion_matrix": [
+              [
+                7537,
+                820
+              ],
+              [
+                163,
+                34
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C0.1-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.10522796565088384,
+          "fold_ap": [
+            0.1584253718532125,
+            0.034926630026054256,
+            0.12233189507338474
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.0342171695424693,
+            "roc_auc": 0.6474374198595785,
+            "balanced_accuracy": 0.4985042479358622,
+            "brier_score": 0.02480358677362793,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8332,
+                25
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C1.0-balanced",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.101966319732951,
+          "fold_ap": [
+            0.1929328996013152,
+            0.051080942098259995,
+            0.061885117499277796
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.04057345225902392,
+            "roc_auc": 0.7156728697605399,
+            "balanced_accuracy": 0.6688204484036908,
+            "brier_score": 0.2005050868452968,
+            "precision": 0.04796623177283193,
+            "recall": 0.6345177664974619,
+            "confusion_matrix": [
+              [
+                5876,
+                2481
+              ],
+              [
+                72,
+                125
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-small",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.09072232298564471,
+          "fold_ap": [
+            0.033064540134459086,
+            0.08959346732891803,
+            0.14950896149355705
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.041771858134304604,
+            "roc_auc": 0.6982419674317831,
+            "balanced_accuracy": 0.5021192604880312,
+            "brier_score": 0.02505338632798479,
+            "precision": 0.125,
+            "recall": 0.005076142131979695,
+            "confusion_matrix": [
+              [
+                8350,
+                7
+              ],
+              [
+                196,
+                1
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:logistic-C1.0-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.09044017185069579,
+          "fold_ap": [
+            0.08512681154542272,
+            0.04372098886961176,
+            0.14247271513705292
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.045809794966905695,
+            "roc_auc": 0.7126133354876212,
+            "balanced_accuracy": 0.49736747636711737,
+            "brier_score": 0.026708882352264755,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8313,
+                44
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C1.0-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.08846894947464574,
+          "fold_ap": [
+            0.14616110071669333,
+            0.0459962295713352,
+            0.07324951813590871
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.03680269526112779,
+            "roc_auc": 0.678717315919236,
+            "balanced_accuracy": 0.4974871365322484,
+            "brier_score": 0.026573190600051286,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8315,
+                42
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:logistic-C1.0-balanced",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.08264862092612543,
+          "fold_ap": [
+            0.1129677566920762,
+            0.04815120427068392,
+            0.08682690181561617
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.048281700146064296,
+            "roc_auc": 0.750343947048251,
+            "balanced_accuracy": 0.6729077237903238,
+            "brier_score": 0.1811144844588745,
+            "precision": 0.051184433164128594,
+            "recall": 0.6142131979695431,
+            "confusion_matrix": [
+              [
+                6114,
+                2243
+              ],
+              [
+                76,
+                121
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-legacy-balanced",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.07805424306318391,
+          "fold_ap": [
+            0.03851115599324704,
+            0.07796393661422757,
+            0.11768763658207712
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.05677386358305696,
+            "roc_auc": 0.7378844082804834,
+            "balanced_accuracy": 0.5202164937870863,
+            "brier_score": 0.047375630185793785,
+            "precision": 0.05185185185185185,
+            "recall": 0.07106598984771574,
+            "confusion_matrix": [
+              [
+                8101,
+                256
+              ],
+              [
+                183,
+                14
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-moderate",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.07183285478807831,
+          "fold_ap": [
+            0.03206262414844426,
+            0.0683688576969434,
+            0.11506708251884729
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.03585769552483585,
+            "roc_auc": 0.6404855894538698,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.023914836455428343,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8357,
+                0
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-regularised",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.06256541701236873,
+          "fold_ap": [
+            0.02875136225906673,
+            0.0632801646610616,
+            0.09566472411697788
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.03362209984033908,
+            "roc_auc": 0.6386035233540805,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.023543176567833852,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8357,
+                0
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-legacy-balanced",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.06146238562128239,
+          "fold_ap": [
+            0.011184608740320724,
+            0.04619888283820673,
+            0.1270036652853197
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.04296471946140762,
+            "roc_auc": 0.6376993905835346,
+            "balanced_accuracy": 0.5165070286680244,
+            "brier_score": 0.054626860929499046,
+            "precision": 0.04216867469879518,
+            "recall": 0.07106598984771574,
+            "confusion_matrix": [
+              [
+                8039,
+                318
+              ],
+              [
+                183,
+                14
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-moderate",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.05455015425894527,
+          "fold_ap": [
+            0.012317147615077587,
+            0.06782575760799683,
+            0.0835075575537614
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.02868619830833074,
+            "roc_auc": 0.5985255680972636,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.024594934520880254,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8357,
+                0
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-regularised",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.04519034140696728,
+          "fold_ap": [
+            0.011643218828401396,
+            0.06254804356811512,
+            0.061379761824385315
+          ],
+          "pooled_metrics": {
+            "observations": 8554,
+            "positive": 197,
+            "negative": 8357,
+            "average_precision": 0.02775615582791085,
+            "roc_auc": 0.60905839598282,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.0240660083744935,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8357,
+                0
+              ],
+              [
+                197,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "candidate": "context:logistic-C1.0-balanced",
+      "family": "Logistic Regression",
+      "train_groups": [
+        "historical-episode-002",
+        "historical-episode-005",
+        "historical-episode-008",
+        "historical-episode-009",
+        "historical-episode-013",
+        "historical-episode-014",
+        "historical-episode-015",
+        "historical-episode-016",
+        "historical-episode-019",
+        "historical-episode-021",
+        "historical-episode-022",
+        "historical-episode-023",
+        "historical-episode-025",
+        "historical-episode-026"
+      ],
+      "test_groups": [
+        "historical-episode-001",
+        "historical-episode-003",
+        "historical-episode-006",
+        "historical-episode-007",
+        "historical-episode-012",
+        "historical-episode-029",
+        "historical-episode-033"
+      ],
+      "metrics_at_half": {
+        "observations": 4353,
+        "positive": 90,
+        "negative": 4263,
+        "average_precision": 0.03157891986446396,
+        "roc_auc": 0.6249876195689003,
+        "balanced_accuracy": 0.4941355852685902,
+        "brier_score": 0.027817285641670162,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            4213,
+            50
+          ],
+          [
+            90,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.0391566265060241,
+        "recall": 0.14444444444444443,
+        "confusion_matrix": [
+          [
+            3944,
+            319
+          ],
+          [
+            77,
+            13
+          ]
+        ],
+        "flagged": 332
+      },
+      "threshold_from_inner_training": 0.0647100227394703,
+      "inner_ledger": [
+        {
+          "id": "context:logistic-C1.0-balanced",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.3078181033655602,
+          "fold_ap": [
+            0.27627037752804834,
+            0.4833217811362179,
+            0.16386215143241448
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.251465185145563,
+            "roc_auc": 0.8281728592565368,
+            "balanced_accuracy": 0.7305863109978861,
+            "brier_score": 0.16185190031866098,
+            "precision": 0.06437768240343347,
+            "recall": 0.6994818652849741,
+            "confusion_matrix": [
+              [
+                6271,
+                1962
+              ],
+              [
+                58,
+                135
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:logistic-C1.0-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.3062609960776832,
+          "fold_ap": [
+            0.275548655391503,
+            0.4778657564966289,
+            0.16536857634491772
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.2151971362285956,
+            "roc_auc": 0.8176320620477808,
+            "balanced_accuracy": 0.5454782314821749,
+            "brier_score": 0.020175193376902874,
+            "precision": 0.4864864864864865,
+            "recall": 0.09326424870466321,
+            "confusion_matrix": [
+              [
+                8214,
+                19
+              ],
+              [
+                175,
+                18
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:logistic-C0.1-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.3057710775800527,
+          "fold_ap": [
+            0.27154300517198854,
+            0.46926182695190677,
+            0.1765084006162627
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.2423270418252056,
+            "roc_auc": 0.8233968063568264,
+            "balanced_accuracy": 0.5075898271143112,
+            "brier_score": 0.01968445086209205,
+            "precision": 0.5,
+            "recall": 0.015544041450777202,
+            "confusion_matrix": [
+              [
+                8230,
+                3
+              ],
+              [
+                190,
+                3
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-small",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.2863471608974152,
+          "fold_ap": [
+            0.29869021519532896,
+            0.3993251125505856,
+            0.161026154946331
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.23379456379563543,
+            "roc_auc": 0.7646370067635052,
+            "balanced_accuracy": 0.5203002701751891,
+            "brier_score": 0.019649765559229915,
+            "precision": 0.5333333333333333,
+            "recall": 0.04145077720207254,
+            "confusion_matrix": [
+              [
+                8226,
+                7
+              ],
+              [
+                185,
+                8
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-medium",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.28422757326681675,
+          "fold_ap": [
+            0.20132982619171194,
+            0.4680081520249985,
+            0.1833447415837397
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.2488219529357948,
+            "roc_auc": 0.7335007794362256,
+            "balanced_accuracy": 0.5358443116259662,
+            "brier_score": 0.019456213225978295,
+            "precision": 0.6666666666666666,
+            "recall": 0.07253886010362694,
+            "confusion_matrix": [
+              [
+                8226,
+                7
+              ],
+              [
+                179,
+                14
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-small",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.28183597075105693,
+          "fold_ap": [
+            0.2831698216247612,
+            0.36570305574278683,
+            0.19663503488562276
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.23475339372471005,
+            "roc_auc": 0.852669875875489,
+            "balanced_accuracy": 0.5482510986683818,
+            "brier_score": 0.01977740470354326,
+            "precision": 0.5428571428571428,
+            "recall": 0.09844559585492228,
+            "confusion_matrix": [
+              [
+                8217,
+                16
+              ],
+              [
+                174,
+                19
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-balanced",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.2716197301630088,
+          "fold_ap": [
+            0.2332833012330067,
+            0.41260500241966824,
+            0.16897088683635142
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.23994840025726832,
+            "roc_auc": 0.839484596615793,
+            "balanced_accuracy": 0.7295519925184192,
+            "brier_score": 0.04777182949608871,
+            "precision": 0.17064846416382254,
+            "recall": 0.5181347150259067,
+            "confusion_matrix": [
+              [
+                7747,
+                486
+              ],
+              [
+                93,
+                100
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:boosting-medium",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.2682769204751933,
+          "fold_ap": [
+            0.20027785124409664,
+            0.3738566829936314,
+            0.2306962271878519
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.23948151080508606,
+            "roc_auc": 0.8283232712532467,
+            "balanced_accuracy": 0.5557194633753082,
+            "brier_score": 0.020042905752112452,
+            "precision": 0.5116279069767442,
+            "recall": 0.11398963730569948,
+            "confusion_matrix": [
+              [
+                8212,
+                21
+              ],
+              [
+                171,
+                22
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:boosting-balanced",
+          "family": "Histogram Gradient Boosting",
+          "mean_group_fold_ap": 0.23497056005614902,
+          "fold_ap": [
+            0.13054073875053027,
+            0.4295109672451446,
+            0.14485997417277222
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.20123915830228384,
+            "roc_auc": 0.7627225578346715,
+            "balanced_accuracy": 0.6776969846485362,
+            "brier_score": 0.05745441877725892,
+            "precision": 0.12538226299694188,
+            "recall": 0.42487046632124353,
+            "confusion_matrix": [
+              [
+                7661,
+                572
+              ],
+              [
+                111,
+                82
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-regularised",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.23000633462462236,
+          "fold_ap": [
+            0.18282345928616506,
+            0.31527519351295,
+            0.19192035107475197
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.21243691705755574,
+            "roc_auc": 0.774209880746572,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.020369427540775458,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8233,
+                0
+              ],
+              [
+                193,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-moderate",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.22932234804496202,
+          "fold_ap": [
+            0.1870790905757854,
+            0.3211463342824724,
+            0.1797416192766282
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.20757780575684326,
+            "roc_auc": 0.7581718082605765,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.020349286206025916,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8233,
+                0
+              ],
+              [
+                193,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C1.0-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.22304271520378693,
+          "fold_ap": [
+            0.10029516278972872,
+            0.44789863455617795,
+            0.12093434826545411
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.1454200747257078,
+            "roc_auc": 0.738492695578076,
+            "balanced_accuracy": 0.51511892302493,
+            "brier_score": 0.021101291385964716,
+            "precision": 0.46153846153846156,
+            "recall": 0.031088082901554404,
+            "confusion_matrix": [
+              [
+                8226,
+                7
+              ],
+              [
+                187,
+                6
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C0.1-None",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.21768195242574775,
+          "fold_ap": [
+            0.09494790858947018,
+            0.4406926577812603,
+            0.11740529090651272
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.14337602128626636,
+            "roc_auc": 0.7317606573822397,
+            "balanced_accuracy": 0.5025299423714371,
+            "brier_score": 0.02122544347198585,
+            "precision": 0.5,
+            "recall": 0.0051813471502590676,
+            "confusion_matrix": [
+              [
+                8232,
+                1
+              ],
+              [
+                192,
+                1
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:logistic-C1.0-balanced",
+          "family": "Logistic Regression",
+          "mean_group_fold_ap": 0.19821992617018672,
+          "fold_ap": [
+            0.10295460641260332,
+            0.38892723039135135,
+            0.10277794170660552
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.1714163691483775,
+            "roc_auc": 0.7223734383741911,
+            "balanced_accuracy": 0.6571301894498885,
+            "brier_score": 0.2096616786490221,
+            "precision": 0.04562883435582822,
+            "recall": 0.616580310880829,
+            "confusion_matrix": [
+              [
+                5744,
+                2489
+              ],
+              [
+                74,
+                119
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-moderate",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.17172402839355785,
+          "fold_ap": [
+            0.12461152881161355,
+            0.2456701410578547,
+            0.14489041531120536
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.1529850497171363,
+            "roc_auc": 0.6822823478620413,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.02133054941637722,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8233,
+                0
+              ],
+              [
+                193,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-regularised",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.1677330895972737,
+          "fold_ap": [
+            0.0688054269484793,
+            0.31598357364328034,
+            0.11841026820006148
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.14308370078308816,
+            "roc_auc": 0.7007015240700101,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.02134885809471376,
+            "precision": 0.0,
+            "recall": 0.0,
+            "confusion_matrix": [
+              [
+                8233,
+                0
+              ],
+              [
+                193,
+                0
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "context:forest-legacy-balanced",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.1617551710453445,
+          "fold_ap": [
+            0.13885255753560094,
+            0.18099563994572943,
+            0.16541731565470313
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.1406388061950879,
+            "roc_auc": 0.7841543793491252,
+            "balanced_accuracy": 0.6425845941613713,
+            "brier_score": 0.04306301866457694,
+            "precision": 0.17270194986072424,
+            "recall": 0.32124352331606215,
+            "confusion_matrix": [
+              [
+                7936,
+                297
+              ],
+              [
+                131,
+                62
+              ]
+            ],
+            "threshold": 0.5
+          }
+        },
+        {
+          "id": "base:forest-legacy-balanced",
+          "family": "Random Forest",
+          "mean_group_fold_ap": 0.11532491478900675,
+          "fold_ap": [
+            0.09982243676011929,
+            0.12191104397454904,
+            0.12424126363235197
+          ],
+          "pooled_metrics": {
+            "observations": 8426,
+            "positive": 193,
+            "negative": 8233,
+            "average_precision": 0.1020122633237899,
+            "roc_auc": 0.6988962654400432,
+            "balanced_accuracy": 0.6233151811017081,
+            "brier_score": 0.053025673790016804,
+            "precision": 0.12445414847161572,
+            "recall": 0.29533678756476683,
+            "confusion_matrix": [
+              [
+                7832,
+                401
+              ],
+              [
+                136,
+                57
+              ]
+            ],
+            "threshold": 0.5
+          }
+        }
+      ]
+    }
+  ],
+  "nested_selection_procedure": {
+    "metrics_at_half": {
+      "observations": 12779,
+      "positive": 283,
+      "negative": 12496,
+      "average_precision": 0.06485839435247458,
+      "roc_auc": 0.7340159451731268,
+      "balanced_accuracy": 0.49799935979513443,
+      "brier_score": 0.023680654158020294,
+      "precision": 0.0,
+      "recall": 0.0,
+      "confusion_matrix": [
+        [
+          12446,
+          50
+        ],
+        [
+          283,
+          0
+        ]
+      ],
+      "threshold": 0.5
+    },
+    "operating_point": {
+      "precision": 0.08720560152768937,
+      "recall": 0.4840989399293286,
+      "confusion_matrix": [
+        [
+          11062,
+          1434
+        ],
+        [
+          146,
+          137
+        ]
+      ],
+      "flagged": 1571
+    },
+    "baseline": {
+      "observations": 12779,
+      "positive": 283,
+      "negative": 12496,
+      "average_precision": 0.021083772312929988,
+      "roc_auc": 0.4739334254806061,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.021661968759407593,
+      "precision": 0.0,
+      "recall": 0.0,
+      "confusion_matrix": [
+        [
+          12496,
+          0
+        ],
+        [
+          283,
+          0
+        ]
+      ],
+      "threshold": 0.5
+    },
+    "uncertainty": {
+      "method": "event-group bootstrap percentile, descriptive, seed 42",
+      "repetitions": 500,
+      "valid_resamples": 500,
+      "average_precision_95_interval": [
+        0.026915936995668244,
+        0.15774921056930444
+      ]
+    },
+    "meaning": "Outer excluded events evaluate the entire inner selection/calibration/threshold procedure. Outer folds may choose different models."
+  },
+  "family_comparison": [
+    {
+      "family": "Histogram Gradient Boosting",
+      "metrics_at_half": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.06185489905595716,
+        "roc_auc": 0.7604304755613669,
+        "balanced_accuracy": 0.5071533844893971,
+        "brier_score": 0.023047367685929753,
+        "precision": 0.10638297872340426,
+        "recall": 0.0176678445229682,
+        "confusion_matrix": [
+          [
+            12454,
+            42
+          ],
+          [
+            278,
+            5
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.035455585207777356,
+        "recall": 0.657243816254417,
+        "confusion_matrix": [
+          [
+            7436,
+            5060
+          ],
+          [
+            97,
+            186
+          ]
+        ],
+        "flagged": 5246
+      }
+    },
+    {
+      "family": "Logistic Regression",
+      "metrics_at_half": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.03860391277804352,
+        "roc_auc": 0.6498282984123824,
+        "balanced_accuracy": 0.49799935979513443,
+        "brier_score": 0.024074654198711028,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            12446,
+            50
+          ],
+          [
+            283,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.043531575720416923,
+        "recall": 0.5017667844522968,
+        "confusion_matrix": [
+          [
+            9376,
+            3120
+          ],
+          [
+            141,
+            142
+          ]
+        ],
+        "flagged": 3262
+      }
+    },
+    {
+      "family": "Random Forest",
+      "metrics_at_half": {
+        "observations": 12779,
+        "positive": 283,
+        "negative": 12496,
+        "average_precision": 0.04635898705671163,
+        "roc_auc": 0.6730977941209738,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.021891824730262174,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            12496,
+            0
+          ],
+          [
+            283,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.033067496595993,
+        "recall": 0.6007067137809188,
+        "confusion_matrix": [
+          [
+            7525,
+            4971
+          ],
+          [
+            113,
+            170
+          ]
+        ],
+        "flagged": 5141
+      }
+    }
+  ],
+  "per_city_nested": [
+    {
+      "city": "Bengaluru",
+      "metrics": {
+        "observations": 1463,
+        "positive": 7,
+        "negative": 1456,
+        "average_precision": 0.3780148224603325,
+        "roc_auc": 0.9072802197802198,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.004641377197770391,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            1456,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "confusion_matrix": [
+          [
+            1456,
+            0
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "flagged": 2
+      }
+    },
+    {
+      "city": "Chennai",
+      "metrics": {
+        "observations": 1500,
+        "positive": 58,
+        "negative": 1442,
+        "average_precision": 0.2401003263193864,
+        "roc_auc": 0.8930006217418337,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.0346165464082947,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            1442,
+            0
+          ],
+          [
+            58,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.13583815028901733,
+        "recall": 0.8103448275862069,
+        "confusion_matrix": [
+          [
+            1143,
+            299
+          ],
+          [
+            11,
+            47
+          ]
+        ],
+        "flagged": 346
+      }
+    },
+    {
+      "city": "Delhi",
+      "metrics": {
+        "observations": 8789,
+        "positive": 192,
+        "negative": 8597,
+        "average_precision": 0.044816927742279564,
+        "roc_auc": 0.6437692654414331,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.021362923868301704,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            8597,
+            0
+          ],
+          [
+            192,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.06266786034019696,
+        "recall": 0.3645833333333333,
+        "confusion_matrix": [
+          [
+            7550,
+            1047
+          ],
+          [
+            122,
+            70
+          ]
+        ],
+        "flagged": 1117
+      }
+    },
+    {
+      "city": "Hyderabad",
+      "metrics": {
+        "observations": 866,
+        "positive": 0,
+        "negative": 866,
+        "average_precision": null,
+        "roc_auc": null,
+        "balanced_accuracy": null,
+        "brier_score": 0.00018664337616310688,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            866,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            866,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "flagged": 0
+      }
+    },
+    {
+      "city": "Mumbai",
+      "metrics": {
+        "observations": 161,
+        "positive": 26,
+        "negative": 135,
+        "average_precision": 0.1098204866207667,
+        "roc_auc": 0.2636752136752137,
+        "balanced_accuracy": 0.3148148148148148,
+        "brier_score": 0.34769909310745484,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion_matrix": [
+          [
+            85,
+            50
+          ],
+          [
+            26,
+            0
+          ]
+        ],
+        "threshold": 0.5
+      },
+      "operating_point": {
+        "precision": 0.16981132075471697,
+        "recall": 0.6923076923076923,
+        "confusion_matrix": [
+          [
+            47,
+            88
+          ],
+          [
+            8,
+            18
+          ]
+        ],
+        "flagged": 106
+      }
+    }
+  ],
+  "training_city_counts": [
+    {
+      "city": "Bengaluru",
+      "observations": 1463,
+      "positive": 7
+    },
+    {
+      "city": "Chennai",
+      "observations": 1500,
+      "positive": 58
+    },
+    {
+      "city": "Delhi",
+      "observations": 8789,
+      "positive": 192
+    },
+    {
+      "city": "Hyderabad",
+      "observations": 866,
+      "positive": 0
+    },
+    {
+      "city": "Mumbai",
+      "observations": 161,
+      "positive": 26
+    }
+  ],
+  "limitations": "Retrospective satellite-reference classification. Current boundaries/drainage and reconstructed GHSL epochs are not historical infrastructure snapshots. Approximately250m MODIS and source terrain filtering affect observations. Calibration describes reference-label frequency, not field-verified flood probability. Independent point audits cover one Chennai event, not ward-area or five-city accuracy. No intervention effectiveness, operational alerts or proven novelty established.",
+  "historical_audit": {
+    "metrics": {
+      "observations": 5528,
+      "positive": 35,
+      "negative": 5493,
+      "average_precision": 0.14639986939384667,
+      "roc_auc": 0.9243322670411693,
+      "balanced_accuracy": 0.868742035317677,
+      "brier_score": 0.009125335654976112,
+      "precision": 0.023696682464454975,
+      "recall": 1.0,
+      "confusion_matrix": [
+        [
+          4051,
+          1442
+        ],
+        [
+          0,
+          35
+        ]
+      ],
+      "threshold": 0.03427396584362668
+    },
+    "disclosure": "These event groups were evaluated in the previous project. Historical audit, not a fresh untouched test. Not used for selection.",
+    "metrics_at_half": {
+      "observations": 5528,
+      "positive": 35,
+      "negative": 5493,
+      "average_precision": 0.14639986939384667,
+      "roc_auc": 0.9243322670411693,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.009125335654976112,
+      "precision": 0.0,
+      "recall": 0.0,
+      "confusion_matrix": [
+        [
+          5493,
+          0
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "threshold": 0.5
+    },
+    "original_random_forest_metrics": {
+      "average_precision": 0.030258716778756783,
+      "roc_auc": 0.8483082364567891,
+      "balanced_accuracy": 0.7227302280824945,
+      "brier_score": 0.0786498445220467
+    }
+  },
+  "transfer_audits": [
+    {
+      "name": "spatial_event",
+      "train_rows": 10147,
+      "test_rows": 1221,
+      "status": "evaluated",
+      "metrics": {
+        "observations": 1221,
+        "positive": 8,
+        "negative": 1213,
+        "average_precision": 0.10022166315743332,
+        "roc_auc": 0.9493507831821929,
+        "balanced_accuracy": 0.8697444352844188,
+        "brier_score": 0.00851536381452305,
+        "precision": 0.024691358024691357,
+        "recall": 1.0,
+        "confusion_matrix": [
+          [
+            897,
+            316
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "threshold": 0.030869344867610334
+      },
+      "event_groups_disjoint": true,
+      "wards_disjoint": true,
+      "disclosure": "Descriptive diagnostic of a previously selected candidate. City participated in development comparison; historical event holdout was examined in prior project work."
+    },
+    {
+      "name": "Bengaluru",
+      "train_rows": 11316,
+      "test_rows": 735,
+      "status": "not_evaluable",
+      "reason": "Fixed audit partition lacks both classes",
+      "disclosure": "Descriptive diagnostic of a previously selected candidate. City participated in development comparison; historical event holdout was examined in prior project work."
+    },
+    {
+      "name": "Chennai",
+      "train_rows": 11279,
+      "test_rows": 759,
+      "status": "evaluated",
+      "metrics": {
+        "observations": 759,
+        "positive": 9,
+        "negative": 750,
+        "average_precision": 0.0360826889272169,
+        "roc_auc": 0.7354074074074073,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.011986855975213434,
+        "precision": 0.011857707509881422,
+        "recall": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            750
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "threshold": 0.0017353151883813152
+      },
+      "event_groups_disjoint": true,
+      "wards_disjoint": true,
+      "disclosure": "Descriptive diagnostic of a previously selected candidate. City participated in development comparison; historical event holdout was examined in prior project work."
+    },
+    {
+      "name": "Delhi",
+      "train_rows": 3990,
+      "test_rows": 3177,
+      "status": "evaluated",
+      "metrics": {
+        "observations": 3177,
+        "positive": 7,
+        "negative": 3170,
+        "average_precision": 0.02487667934004022,
+        "roc_auc": 0.8729833258224424,
+        "balanced_accuracy": 0.6269265434880577,
+        "brier_score": 0.002475054297363797,
+        "precision": 0.019417475728155338,
+        "recall": 0.2857142857142857,
+        "confusion_matrix": [
+          [
+            3069,
+            101
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "threshold": 0.049909432026792384
+      },
+      "event_groups_disjoint": true,
+      "wards_disjoint": true,
+      "disclosure": "Descriptive diagnostic of a previously selected candidate. City participated in development comparison; historical event holdout was examined in prior project work."
+    },
+    {
+      "name": "Hyderabad",
+      "train_rows": 11913,
+      "test_rows": 727,
+      "status": "not_evaluable",
+      "reason": "Fixed audit partition lacks both classes",
+      "disclosure": "Descriptive diagnostic of a previously selected candidate. City participated in development comparison; historical event holdout was examined in prior project work."
+    },
+    {
+      "name": "Mumbai",
+      "train_rows": 12618,
+      "test_rows": 130,
+      "status": "evaluated",
+      "metrics": {
+        "observations": 130,
+        "positive": 19,
+        "negative": 111,
+        "average_precision": 0.36480325725837875,
+        "roc_auc": 0.7581792318634424,
+        "balanced_accuracy": 0.5682788051209103,
+        "brier_score": 0.11305924101831316,
+        "precision": 0.16666666666666666,
+        "recall": 0.9473684210526315,
+        "confusion_matrix": [
+          [
+            21,
+            90
+          ],
+          [
+            1,
+            18
+          ]
+        ],
+        "threshold": 0.03469614180101335
+      },
+      "event_groups_disjoint": true,
+      "wards_disjoint": true,
+      "disclosure": "Descriptive diagnostic of a previously selected candidate. City participated in development comparison; historical event holdout was examined in prior project work."
+    }
+  ],
+  "crowd_point_audit": {
+    "status": "evaluated",
+    "source_points": 95,
+    "inside_project_wards": 69,
+    "outside_or_unmatched": 26,
+    "distinct_wards": 51,
+    "rainfall_representative_date": "2015-12-02",
+    "metrics": {
+      "observations": 69,
+      "positive": 51,
+      "negative": 18,
+      "average_precision": 0.820258230523876,
+      "roc_auc": 0.5544662309368192,
+      "balanced_accuracy": 0.553921568627451,
+      "brier_score": 0.691189580935614,
+      "precision": 0.8235294117647058,
+      "recall": 0.27450980392156865,
+      "confusion_matrix": [
+        [
+          15,
+          3
+        ],
+        [
+          37,
+          14
+        ]
+      ],
+      "threshold": 0.03427396584362668
+    },
+    "comparison_unit": "Point observations compared with enclosing ward scores. External proxy audit, not ward-area ground truth.",
+    "limitations": "Points can share wards and are dependent. Dry points do not establish dry wards. One Chennai event cannot establish five-city transfer. High-water marks and event-window crowd observations have timing/measurement uncertainty. Audit labels never enter training or selection.",
+    "source_url": "https://doi.org/10.1186/s40677-021-00195-x",
+    "reference_prevalence": 0.7391304347826086
+  },
+  "field_positive_audit": {
+    "status": "evaluated",
+    "source_points": 12,
+    "inside_project_wards": 12,
+    "outside_or_unmatched": 0,
+    "distinct_wards": 12,
+    "rainfall_representative_date": "2015-12-02",
+    "metrics": {
+      "observations": 12,
+      "positive": 12,
+      "negative": 0,
+      "average_precision": null,
+      "roc_auc": null,
+      "balanced_accuracy": null,
+      "brier_score": null,
+      "precision": null,
+      "recall": 0.3333333333333333,
+      "confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "threshold": 0.03427396584362668
+    },
+    "comparison_unit": "Point observations compared with enclosing ward scores. External proxy audit, not ward-area ground truth.",
+    "limitations": "Points can share wards and are dependent. Dry points do not establish dry wards. One Chennai event cannot establish five-city transfer. High-water marks and event-window crowd observations have timing/measurement uncertainty. Audit labels never enter training or selection.",
+    "source_url": "https://doi.org/10.1186/s40677-021-00195-x"
+  },
+  "permutation_importance": [
+    {
+      "feature": "mean_elevation_m",
+      "ap_drop_mean": 0.10111563342911986,
+      "ap_drop_std": 0.01040271072860115
+    },
+    {
+      "feature": "low_elevation_pixel_pct",
+      "ap_drop_mean": 0.0329329114276225,
+      "ap_drop_std": 0.042081935974438406
+    },
+    {
+      "feature": "drain_density_km_per_sqkm",
+      "ap_drop_mean": 0.022451476183722115,
+      "ap_drop_std": 0.032403028528979236
+    },
+    {
+      "feature": "rainfall_1day_mm",
+      "ap_drop_mean": 0.04969450086283617,
+      "ap_drop_std": 0.012468141252824236
+    },
+    {
+      "feature": "rainfall_3day_mm",
+      "ap_drop_mean": 0.008896289104983301,
+      "ap_drop_std": 0.004105293617854666
+    },
+    {
+      "feature": "rainfall_7day_mm",
+      "ap_drop_mean": 0.0015766452245931123,
+      "ap_drop_std": 0.0392109570353701
+    },
+    {
+      "feature": "mean_slope_deg",
+      "ap_drop_mean": 0.029139139732077834,
+      "ap_drop_std": 0.002663362566136925
+    },
+    {
+      "feature": "built_surface_fraction",
+      "ap_drop_mean": 0.0938468909341498,
+      "ap_drop_std": 0.022765049830096546
+    }
+  ],
+  "readiness_gates": {
+    "reference_probability_skill": false,
+    "field_positive_detection_at_least_half": false,
+    "independent_multiple_event_validation": false,
+    "representative_verified_ward_negatives": false,
+    "hydraulic_intervention_validation": false,
+    "operational_alerts_enabled": false,
+    "interpretation": "Diagnostic readiness gates, not regulatory certification. Failed gates remain visible; no threshold or model changes follow independent audit outcomes."
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "context_ablations": [
+    {
+      "configuration": "forest-legacy-balanced",
+      "base_mean_inner_ap": 0.12470290090200038,
+      "context_mean_inner_ap": 0.15594177531830616,
+      "difference": 0.03123887441630578,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "boosting-medium",
+      "base_mean_inner_ap": 0.12452155962225897,
+      "context_mean_inner_ap": 0.16359202003349613,
+      "difference": 0.03907046041123716,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "boosting-balanced",
+      "base_mean_inner_ap": 0.12133359818176066,
+      "context_mean_inner_ap": 0.15732472241045395,
+      "difference": 0.035991124228693286,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "logistic-C1.0-balanced",
+      "base_mean_inner_ap": 0.08702723240433248,
+      "context_mean_inner_ap": 0.10473315249382575,
+      "difference": 0.017705920089493274,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "boosting-small",
+      "base_mean_inner_ap": 0.07881769354085966,
+      "context_mean_inner_ap": 0.10241168877778334,
+      "difference": 0.02359399523692368,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "forest-moderate",
+      "base_mean_inner_ap": 0.07239517863751209,
+      "context_mean_inner_ap": 0.11373007006710562,
+      "difference": 0.041334891429593526,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "forest-regularised",
+      "base_mean_inner_ap": 0.06089989758075843,
+      "context_mean_inner_ap": 0.07986170503020566,
+      "difference": 0.018961807449447234,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "logistic-C1.0-None",
+      "base_mean_inner_ap": 0.05140025573787348,
+      "context_mean_inner_ap": 0.06182344767922646,
+      "difference": 0.01042319194135298,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    },
+    {
+      "configuration": "logistic-C0.1-None",
+      "base_mean_inner_ap": 0.046925734700961286,
+      "context_mean_inner_ap": 0.07069672429858911,
+      "difference": 0.02377098959762783,
+      "scope": "Paired development-validation diagnostic, not an independent effect estimate"
+    }
+  ]
+}

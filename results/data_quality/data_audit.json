@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-11-15T10:10:10.770850+00:00",
+  "cities": [
+    {
+      "city": "Bengaluru",
+      "wards": 243,
+      "boundary_source": "Bengaluru_Ward_Boundaries_FIXED.kml",
+      "invalid_geometries_repaired": 6,
+      "overlap_area_km2": 3.4719918966293334e-06,
+      "elevation_max_area_join_error_km2": 0.0,
+      "drainage_max_area_join_error_km2": 0.0,
+      "zero_mapped_drain_wards": 5,
+      "missing_elevation_wards": 0,
+      "unnamed_wards": 0,
+      "regeneration": {
+        "elevation_threshold_m": 874.1243408203125,
+        "method": "All city elevation and mapped drainage measurements regenerated from raw DEM tiles and KML lines on current repaired ward geometry.",
+        "boundary_caveat": "Topology repair is computational; authoritative boundaries still require verification.",
+        "trigger": "Bengaluru elevation: area reconciliation ambiguous or outside tolerance; manual crosswalk required"
+      },
+      "join_note": "Unique one-to-one metric-area reconciliation; authoritative ward-code verification remains pending."
+    },
+    {
+      "city": "Chennai",
+      "wards": 200,
+      "boundary_source": "Chennai_Ward_Boundaries.kml",
+      "invalid_geometries_repaired": 9,
+      "overlap_area_km2": 0.10720554137814045,
+      "elevation_max_area_join_error_km2": 5.291059341328008e-06,
+      "drainage_max_area_join_error_km2": 5.291059341328008e-06,
+      "zero_mapped_drain_wards": 1,
+      "missing_elevation_wards": 0,
+      "unnamed_wards": 0,
+      "regeneration": null,
+      "join_note": "Unique one-to-one metric-area reconciliation; authoritative ward-code verification remains pending."
+    },
+    {
+      "city": "Delhi",
+      "wards": 290,
+      "boundary_source": "Delhi_Ward_Boundaries.kml",
+      "invalid_geometries_repaired": 0,
+      "overlap_area_km2": 0.3279779920692444,
+      "elevation_max_area_join_error_km2": 0.0,
+      "drainage_max_area_join_error_km2": 0.0,
+      "zero_mapped_drain_wards": 95,
+      "missing_elevation_wards": 0,
+      "unnamed_wards": 290,
+      "regeneration": null,
+      "join_note": "Unique one-to-one metric-area reconciliation; authoritative ward-code verification remains pending."
+    },
+    {
+      "city": "Hyderabad",
+      "wards": 145,
+      "boundary_source": "Hyderabad_Ward_Boundaries_FIXED.kml",
+      "invalid_geometries_repaired": 0,
+      "overlap_area_km2": 5.960464477539063e-13,
+      "elevation_max_area_join_error_km2": 1.7763568394002505e-15,
+      "drainage_max_area_join_error_km2": 0.0,
+      "zero_mapped_drain_wards": 15,
+      "missing_elevation_wards": 0,
+      "unnamed_wards": 0,
+      "regeneration": null,
+      "join_note": "Unique one-to-one metric-area reconciliation; authoritative ward-code verification remains pending."
+    },
+    {
+      "city": "Mumbai",
+      "wards": 24,
+      "boundary_source": "Mumbai_Ward_Boundaries.kml",
+      "invalid_geometries_repaired": 0,
+      "overlap_area_km2": 0.005668896644294262,
+      "elevation_max_area_join_error_km2": 3.552713678800501e-15,
+      "drainage_max_area_join_error_km2": 0.0,
+      "zero_mapped_drain_wards": 4,
+      "missing_elevation_wards": 0,
+      "unnamed_wards": 0,
+      "regeneration": null,
+      "join_note": "Unique one-to-one metric-area reconciliation; authoritative ward-code verification remains pending."
+    }
+  ]
+}

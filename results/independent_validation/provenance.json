@@ -1,0 +1,98 @@
+{
+  "dataset_id": "Karmegam2021_Chennai2015_independent_point_evidence",
+  "collected_at": "2026-11-26T08:24:03.090722+00:00",
+  "publication": {
+    "title": "Near real time flood inundation mapping using social media data as an information source: a case study of 2015 Chennai flood",
+    "authors": [
+      "Dhivya Karmegam",
+      "Sivakumar Ramamoorthy",
+      "Bagavandas Mappillairaju"
+    ],
+    "publication_date": "2021-09-17",
+    "doi": "10.1186/s40677-021-00195-x",
+    "url": "https://link.springer.com/article/10.1186/s40677-021-00195-x",
+    "license": "CC BY 4.0, article license; attribution required, third-party exclusions must be respected"
+  },
+  "event": {
+    "city": "Chennai",
+    "start": "2015-12-01",
+    "end": "2015-12-03",
+    "date_precision": "Study collection window only; supplementary points do not have individual timestamps.",
+    "field_survey": "Authors describe NRSC/IIT Madras high-water-mark survey on 24\u201325 December 2015. Table1 reproduces actual field heights for the December flood."
+  },
+  "crowd_points": {
+    "count": 95,
+    "positive": 68,
+    "explicit_zero": 27,
+    "source": "https://link.springer.com/article/10.1186/s40677-021-00195-x#MOESM2",
+    "download_url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs40677-021-00195-x/MediaObjects/40677_2021_195_MOESM2_ESM.xlsx",
+    "raw_file": "Chennai_2015_published_observations.xlsx",
+    "clean_file": "chennai2015_published_points.csv",
+    "within_project_wards": 69,
+    "within_positive": 51,
+    "within_zero": 18,
+    "distinct_inside_wards": 51,
+    "outside": 26,
+    "validation_level": "Published authors manually extracted/geocoded social-media water heights. They validated an interpolated surface against twelve field locations. They did NOT independently field-verify every crowd point.",
+    "zero_semantics": "Article explicitly includes messages describing dry/no-waterlogging localities. Supplement stores their depths as zero. Zero establishes reported conditions at a point, not a whole-ward negative."
+  },
+  "field_points": {
+    "count": 12,
+    "positive": 12,
+    "negative": 0,
+    "source": "https://link.springer.com/article/10.1186/s40677-021-00195-x/tables/1",
+    "raw_file": "published_field_validation_table.html",
+    "clean_file": "chennai2015_published_field_points.csv",
+    "within_project_wards": 12,
+    "distinct_inside_wards": 12,
+    "minimum_height_m": 0.3,
+    "maximum_height_m": 3.66,
+    "validation_level": "Published field-survey high-water-mark point observations reproduced from NRSC report. All positive. A positive-only audit can estimate detection rate at these points but cannot estimate precision, specificity or ROC AUC."
+  },
+  "coordinate_handling": "Latitude/longitude from published numeric source cells. Points intersect current supplied Chennai ward polygons with strict contains, no snapping/forced assignment. No ambiguous matches or duplicate coordinates among95crowdpoints. Paper says72insideitsstudyfootprint, versus69insidecurrentprojectfootprints. Differences retained as boundary uncertainty.",
+  "required_model_isolation": "Exclude all source-event groups intersecting2015-12-01..2015-12-03, with the declared temporal guard, from all feature selection, tuning, calibration and threshold selection. Freeze this external event before model development. Report no event independence across these107points: one flood event only.",
+  "prohibited_uses": [
+    "Do not promote isolated zero-depth points to whole-ward negative labels.",
+    "Do not use an interpolated social-media surface as independent field truth.",
+    "Do not claim all95socialpoints field-verified.",
+    "Do not use these observations to both tune and report an untouched external test.",
+    "Do not create field-verified non-flooded ward observations where none exist."
+  ],
+  "files": [
+    {
+      "path": "Chennai_2015_published_observations.xlsx",
+      "bytes": 13875,
+      "sha256": "0e641945ff64877a6160a5a4fd7a529131758728e6d95cf6354d0458187b581b"
+    },
+    {
+      "path": "chennai_socialmedia_paper.html",
+      "bytes": 413486,
+      "sha256": "598f7e54cfef6fc2303fbc8abe6bf5aa3ec9a05709e7a96f2e82a864da0f0592"
+    },
+    {
+      "path": "published_field_validation_table.html",
+      "bytes": 218526,
+      "sha256": "8dd05298e652b11dc051417137ef174566023e6d787c6cdea1c290596605f140"
+    },
+    {
+      "path": "chennai2015_published_points.csv",
+      "bytes": 23347,
+      "sha256": "b01700936482046e5f81b1530b421166bdfa1f3d6873447da692b50007e20426"
+    },
+    {
+      "path": "chennai2015_points_ward_join.csv",
+      "bytes": 25060,
+      "sha256": "0a6474f5b199fa67ee6f10b0280b179c50d82ede2b7646d202d2936a276497ff"
+    },
+    {
+      "path": "chennai2015_published_field_points.csv",
+      "bytes": 3727,
+      "sha256": "368c38f349c7ebd0b959c3be1bd133da046e0be0f7c44c62ebb2ec68993999c4"
+    },
+    {
+      "path": "chennai2015_field_points_ward_join.csv",
+      "bytes": 4038,
+      "sha256": "4de30ce403bdb967d2d12acdc6fd77d97220b091352521f5c594042955896117"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "status": "trained_satellite_reference",
+  "generated_at": "2026-11-16T06:19:31.572279+00:00",
+  "label_mode": "satellite_reference",
+  "algorithm": {
+    "name": "RandomForestClassifier",
+    "n_estimators": 300,
+    "max_depth": 8,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "target": "Historical GFD event-maximum mapped inundation on sufficiently observed nonpermanent ward land",
+  "reference_product": "GLOBAL_FLOOD_DB/MODIS_EVENTS/V1",
+  "date_range": {
+    "start": "2000-09-28",
+    "end": "2018-09-04"
+  },
+  "label_sha256": "5c17dcfc61faeaa8d5aa0010d9c9880e1a74baebca0d3fc0db202deef4b864b0",
+  "observations": 18729,
+  "features": [
+    "mean_elevation_m",
+    "low_elevation_pixel_pct",
+    "drain_density_km_per_sqkm",
+    "rainfall_1day_mm",
+    "rainfall_3day_mm",
+    "rainfall_7day_mm"
+  ],
+  "ward_features_sha256": "04154daf9ca45065bc8d8ebce76e4ea963a2ed95f8365e914a6ffa4a7b4a9f88",
+  "train_events": [
+    "historical-episode-001",
+    "historical-episode-002",
+    "historical-episode-003",
+    "historical-episode-005",
+    "historical-episode-006",
+    "historical-episode-007",
+    "historical-episode-008",
+    "historical-episode-009",
+    "historical-episode-012",
+    "historical-episode-013",
+    "historical-episode-014",
+    "historical-episode-015",
+    "historical-episode-016",
+    "historical-episode-019",
+    "historical-episode-021",
+    "historical-episode-022",
+    "historical-episode-023",
+    "historical-episode-025",
+    "historical-episode-026",
+    "historical-episode-029",
+    "historical-episode-030",
+    "historical-episode-033"
+  ],
+  "heldout_events": [
+    "historical-episode-010",
+    "historical-episode-011",
+    "historical-episode-018",
+    "historical-episode-020",
+    "historical-episode-027",
+    "historical-episode-028",
+    "historical-episode-031",
+    "historical-episode-032"
+  ],
+  "train_observations": 13201,
+  "test_observations": 5528,
+  "class_counts": {
+    "positive": 335,
+    "negative": 18394
+  },
+  "test_class_counts": {
+    "positive": 35,
+    "negative": 5493
+  },
+  "cities": [
+    "Bengaluru",
+    "Chennai",
+    "Delhi",
+    "Hyderabad",
+    "Mumbai"
+  ],
+  "training_cities": [
+    "Bengaluru",
+    "Chennai",
+    "Delhi",
+    "Hyderabad",
+    "Mumbai"
+  ],
+  "training_city_counts": [
+    {
+      "city": "Bengaluru",
+      "observations": 1704,
+      "positive": 10
+    },
+    {
+      "city": "Chennai",
+      "observations": 1681,
+      "positive": 72
+    },
+    {
+      "city": "Delhi",
+      "observations": 8789,
+      "positive": 192
+    },
+    {
+      "city": "Hyderabad",
+      "observations": 866,
+      "positive": 0
+    },
+    {
+      "city": "Mumbai",
+      "observations": 161,
+      "positive": 26
+    }
+  ],
+  "joint_event_ward_holdout": {
+    "status": "evaluated",
+    "train_observations": 10037,
+    "test_observations": 1342,
+    "test_positive": 12,
+    "metrics": {
+      "average_precision": 0.030638853732914747,
+      "roc_auc": 0.8338345864661654,
+      "balanced_accuracy": 0.5483709273182957,
+      "brier_score": 0.07741317010472878
+    },
+    "disjoint_wards": true,
+    "disjoint_events": true,
+    "note": "Secondary diagnostic only; this audit model is not saved or selected for deployment."
+  },
+  "training_feature_ranges": {
+    "mean_elevation_m": {
+      "min": 3.266124963760376,
+      "max": 935.0311762264797
+    },
+    "low_elevation_pixel_pct": {
+      "min": 0.0,
+      "max": 100.0
+    },
+    "drain_density_km_per_sqkm": {
+      "min": 0.0,
+      "max": 25.427214061751386
+    },
+    "rainfall_1day_mm": {
+      "min": 0.005397200482093467,
+      "max": 140.13175964345237
+    },
+    "rainfall_3day_mm": {
+      "min": 0.007552095382834523,
+      "max": 269.0139975915713
+    },
+    "rainfall_7day_mm": {
+      "min": 0.22230003823509037,
+      "max": 456.244286573753
+    }
+  },
+  "city_counts": [
+    {
+      "city": "Bengaluru",
+      "observations": 2439,
+      "positive": 10
+    },
+    {
+      "city": "Chennai",
+      "observations": 2440,
+      "positive": 81
+    },
+    {
+      "city": "Delhi",
+      "observations": 11966,
+      "positive": 199
+    },
+    {
+      "city": "Hyderabad",
+      "observations": 1593,
+      "positive": 0
+    },
+    {
+      "city": "Mumbai",
+      "observations": 291,
+      "positive": 45
+    }
+  ],
+  "cross_validation": [
+    {
+      "average_precision": 0.24573197546703593,
+      "roc_auc": 0.7026695754513879,
+      "balanced_accuracy": 0.629101242931366,
+      "brier_score": 0.04848940140009956
+    },
+    {
+      "average_precision": 0.17954181920520054,
+      "roc_auc": 0.8288957089788807,
+      "balanced_accuracy": 0.6056224258334781,
+      "brier_score": 0.052436285615477564
+    },
+    {
+      "average_precision": 0.0763819076444507,
+      "roc_auc": 0.4237866173296331,
+      "balanced_accuracy": 0.6033425840271354,
+      "brier_score": 0.11221450920225753
+    },
+    {
+      "average_precision": 0.06664649047450352,
+      "roc_auc": 0.7958181653833828,
+      "balanced_accuracy": 0.5254903733164603,
+      "brier_score": 0.0310484934611279
+    }
+  ],
+  "heldout_metrics": {
+    "average_precision": 0.030258716778756783,
+    "roc_auc": 0.8483082364567891,
+    "balanced_accuracy": 0.7227302280824945,
+    "brier_score": 0.0786498445220467
+  },
+  "baseline_metrics": {
+    "average_precision": 0.006331403762662807,
+    "roc_auc": 0.5,
+    "balanced_accuracy": 0.5,
+    "brier_score": 0.00656008515579867
+  },
+  "confusion_matrix": [
+    [
+      4958,
+      535
+    ],
+    [
+      16,
+      19
+    ]
+  ],
+  "feature_importance": {
+    "mean_elevation_m": 0.22118065010202964,
+    "low_elevation_pixel_pct": 0.12112742125044548,
+    "drain_density_km_per_sqkm": 0.10167874950204787,
+    "rainfall_1day_mm": 0.17013350384388323,
+    "rainfall_3day_mm": 0.12487604224493706,
+    "rainfall_7day_mm": 0.2610036330566565
+  },
+  "limitations": "Historical satellite-reference labels, not field-verified floods. Negatives apply only to sufficiently observed nonpermanent land. Performance measures agreement with GFD MODIS reference classifications; no verified real-flood accuracy is established. Approximately 250 m flood observations can miss small/short-lived urban floods. Source terrain filtering can create learned terrain associations. ERA5-Land rain at the city reference grid cell is retrospectively sampled at each source event's peak-rainfall day, not a ward measurement. That representative date does not establish the actual ward inundation date. Event-held-out performance only; repeated wards occur across events, so spatial and cross-city transfer need separate validation. Retrospective static terrain/drainage features are not historical infrastructure snapshots. Scores are not calibrated probabilities. No intervention effectiveness is learned."
+}

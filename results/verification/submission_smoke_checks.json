@@ -1,0 +1,84 @@
+{
+  "source_directory": "C:\\Users\\tanis\\Documents\\Codex\\2026-12-01\\this-2-pdfs-and-the-entire\\work\\submission\\test-copy\\data\\source_inputs",
+  "application_directory": "C:\\Users\\tanis\\Documents\\Codex\\2026-12-01\\this-2-pdfs-and-the-entire\\work\\submission\\test-copy\\code\\Flood_Validation_Pipeline",
+  "checks": [
+    {
+      "check": "/",
+      "status": 200
+    },
+    {
+      "check": "/api/health",
+      "status": 200
+    },
+    {
+      "check": "/api/summary",
+      "status": 200
+    },
+    {
+      "check": "/api/research",
+      "status": 200
+    },
+    {
+      "check": "/api/ml/evidence",
+      "status": 200
+    },
+    {
+      "check": "/api/planning/status",
+      "status": 200
+    },
+    {
+      "check": "Bengaluru wards",
+      "status": 200
+    },
+    {
+      "check": "Bengaluru saved classifier",
+      "status": 200
+    },
+    {
+      "check": "Chennai wards",
+      "status": 200
+    },
+    {
+      "check": "Chennai saved classifier",
+      "status": 200
+    },
+    {
+      "check": "Delhi wards",
+      "status": 200
+    },
+    {
+      "check": "Delhi saved classifier",
+      "status": 200
+    },
+    {
+      "check": "Hyderabad wards",
+      "status": 200
+    },
+    {
+      "check": "Hyderabad saved classifier",
+      "status": 200
+    },
+    {
+      "check": "Mumbai wards",
+      "status": 200
+    },
+    {
+      "check": "Mumbai saved classifier",
+      "status": 200
+    },
+    {
+      "check": "pilot robust",
+      "status": 200
+    },
+    {
+      "check": "representative robust",
+      "status": 200
+    },
+    {
+      "check": "representative surrogate",
+      "status": 200
+    }
+  ],
+  "count": 19,
+  "source_note": "Executed in a fresh repository copy using the existing project Python environment. No new model training or remote collection."
+}

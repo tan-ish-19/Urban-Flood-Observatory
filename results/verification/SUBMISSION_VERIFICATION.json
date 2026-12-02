@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02",
+  "fresh_repository_copy": true,
+  "restored_artifact_files": 2497,
+  "minimal_demo_tests": {
+    "passed": 27,
+    "skipped": 1,
+    "skip_reason": "Full original input set not extracted"
+  },
+  "complete_source_tests": {
+    "passed": 28,
+    "skipped": 0
+  },
+  "api_smoke_checks": {
+    "passed": 19,
+    "includes": [
+      "all five city classifier maps",
+      "pilot plan",
+      "native representative plan",
+      "surrogate representative plan"
+    ]
+  },
+  "full_spatial_rebuild": {
+    "wards": 902,
+    "svg_maps": 20,
+    "ward_features_hash_matches_original": true
+  },
+  "environment": "Existing project Python 3.12 environment, not a new dependency installation",
+  "warning": "Non-failing upstream Starlette/httpx test-client deprecation",
+  "scientific_scope": "Software and package verification only. No new observational data, model tuning or field-validation claims."
+}

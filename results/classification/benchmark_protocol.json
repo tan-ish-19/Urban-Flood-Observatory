@@ -1,0 +1,309 @@
+{
+  "version": "nested-event-benchmark-v1",
+  "frozen_at": "2026-11-26T08:27:22.921243+00:00",
+  "label_mode": "satellite_reference",
+  "selection": "Highest mean inner grouped-fold AP; ties lower pooled Brier then ID",
+  "outer_folds": 3,
+  "inner_folds": 3,
+  "split_method": "Deterministic GroupKFold, no split search",
+  "calibration": "Unweighted sigmoid on inner OOF scores; cross-fit sigmoid for training thresholds; outer events excluded from all fits",
+  "operating_policy": "Research review: maximise validation precision subject to validation recall >=0.5. No guaranteed test performance or alert-readiness claim.",
+  "candidates": [
+    {
+      "id": "base:logistic-C0.1-None",
+      "family": "Logistic Regression",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.1, max_iter=1500, random_state=42))])"
+    },
+    {
+      "id": "base:logistic-C1.0-None",
+      "family": "Logistic Regression",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(max_iter=1500, random_state=42))])"
+    },
+    {
+      "id": "base:logistic-C1.0-balanced",
+      "family": "Logistic Regression",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=1500,\n                                    random_state=42))])"
+    },
+    {
+      "id": "base:forest-regularised",
+      "family": "Random Forest",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=6, min_samples_leaf=20,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+    },
+    {
+      "id": "base:forest-moderate",
+      "family": "Random Forest",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=10, min_samples_leaf=10,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+    },
+    {
+      "id": "base:forest-legacy-balanced",
+      "family": "Random Forest",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(class_weight='balanced', max_depth=8,\n                                        min_samples_leaf=5, n_estimators=200,\n                                        n_jobs=2, random_state=42))])"
+    },
+    {
+      "id": "base:boosting-small",
+      "family": "Histogram Gradient Boosting",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+    },
+    {
+      "id": "base:boosting-medium",
+      "family": "Histogram Gradient Boosting",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=1.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=15,\n                                                min_samples_leaf=30,\n                                                random_state=42))])"
+    },
+    {
+      "id": "base:boosting-balanced",
+      "family": "Histogram Gradient Boosting",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(class_weight='balanced',\n                                                early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+    },
+    {
+      "id": "context:logistic-C0.1-None",
+      "family": "Logistic Regression",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.1, max_iter=1500, random_state=42))])"
+    },
+    {
+      "id": "context:logistic-C1.0-None",
+      "family": "Logistic Regression",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(max_iter=1500, random_state=42))])"
+    },
+    {
+      "id": "context:logistic-C1.0-balanced",
+      "family": "Logistic Regression",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=1500,\n                                    random_state=42))])"
+    },
+    {
+      "id": "context:forest-regularised",
+      "family": "Random Forest",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=6, min_samples_leaf=20,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+    },
+    {
+      "id": "context:forest-moderate",
+      "family": "Random Forest",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(max_depth=10, min_samples_leaf=10,\n                                        n_estimators=200, n_jobs=2,\n                                        random_state=42))])"
+    },
+    {
+      "id": "context:forest-legacy-balanced",
+      "family": "Random Forest",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(class_weight='balanced', max_depth=8,\n                                        min_samples_leaf=5, n_estimators=200,\n                                        n_jobs=2, random_state=42))])"
+    },
+    {
+      "id": "context:boosting-small",
+      "family": "Histogram Gradient Boosting",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+    },
+    {
+      "id": "context:boosting-medium",
+      "family": "Histogram Gradient Boosting",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                l2_regularization=1.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=15,\n                                                min_samples_leaf=30,\n                                                random_state=42))])"
+    },
+    {
+      "id": "context:boosting-balanced",
+      "family": "Histogram Gradient Boosting",
+      "features": [
+        "mean_elevation_m",
+        "low_elevation_pixel_pct",
+        "drain_density_km_per_sqkm",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "rainfall_7day_mm",
+        "mean_slope_deg",
+        "built_surface_fraction"
+      ],
+      "settings": "Pipeline(steps=[('simpleimputer', SimpleImputer(strategy='median')),\n                ('histgradientboostingclassifier',\n                 HistGradientBoostingClassifier(class_weight='balanced',\n                                                early_stopping=False,\n                                                l2_regularization=10.0,\n                                                learning_rate=0.05,\n                                                max_iter=150, max_leaf_nodes=7,\n                                                min_samples_leaf=50,\n                                                random_state=42))])"
+    }
+  ],
+  "external_event_interval": [
+    "2015-12-01",
+    "2015-12-03"
+  ],
+  "guard_interval": [
+    "2015-11-24",
+    "2015-12-10"
+  ],
+  "protected_groups": [
+    "historical-episode-030"
+  ],
+  "excluded_rows": 422,
+  "development_rows": 12779,
+  "development_groups": [
+    "historical-episode-001",
+    "historical-episode-002",
+    "historical-episode-003",
+    "historical-episode-005",
+    "historical-episode-006",
+    "historical-episode-007",
+    "historical-episode-008",
+    "historical-episode-009",
+    "historical-episode-012",
+    "historical-episode-013",
+    "historical-episode-014",
+    "historical-episode-015",
+    "historical-episode-016",
+    "historical-episode-019",
+    "historical-episode-021",
+    "historical-episode-022",
+    "historical-episode-023",
+    "historical-episode-025",
+    "historical-episode-026",
+    "historical-episode-029",
+    "historical-episode-033"
+  ],
+  "historical_audit_rows": 5528,
+  "historical_audit_disclosure": "These event groups were evaluated in the previous project. Historical audit, not a fresh untouched test. Not used for selection.",
+  "external_audit_disclosure": "Published Chennai crowd points and field high-water marks are protected point audits. Their labels never enter fitting, selection, calibration or thresholds.",
+  "label_sha256": "5c17dcfc61faeaa8d5aa0010d9c9880e1a74baebca0d3fc0db202deef4b864b0",
+  "ward_features_sha256": "04154daf9ca45065bc8d8ebce76e4ea963a2ed95f8365e914a6ffa4a7b4a9f88",
+  "context_sha256": "033e1a2be0f2136a5049798149c43fba98d1d2e61c217d0f7b596aeb558b2c01",
+  "random_seed": 42,
+  "context_caveat": "GHSL retrospective built surface is not imperviousness or a contemporaneous forecast input. Static NASADEM/current drainage limit historical interpretation."
+}
