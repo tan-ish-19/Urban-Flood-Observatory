@@ -127,6 +127,9 @@ Full spatial rebuilding requires the original data bundle:
 
 Remote recollection additionally needs your own Earth Engine access and project configuration. Credentials are not included. The original scripts in `code/original_scripts/` are retained as development history and contain original machine paths; they are not the portable application entry point.
 
+## Preparing the project: 
+Download this repository using Code → Download ZIP and extract it. Extract code.zip into the repository root so that the code/ folder appears. Keep all three data.zip.part* files beside Reassemble_Data.ps1. Run that script in PowerShell to recreate data.zip, then extract it into the repository root so that the data/ folder appears. Follow the setup instructions below.
+
 ## Results and paper traceability
 
 See `results/README.md` for the script-to-output mapping and the distinction between retrospective classification, independent point audits and hydraulic scenarios. The original historical holdout was examined in prior project work and is reported as a historical audit rather than a fresh untouched test.
